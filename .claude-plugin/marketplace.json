@@ -1,0 +1,11 @@
+{
+  "name": "praxis-qa-local",
+  "owner": { "name": "Praxis QA" },
+  "plugins": [
+    {
+      "name": "praxis-qa",
+      "source": "./plugin",
+      "description": "QA-фаза Praxis: кейсы, E2E, ворота CI"
+    }
+  ]
+}

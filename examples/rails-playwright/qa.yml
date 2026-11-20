@@ -1,0 +1,65 @@
+# Пример: конфиг Rails-монолита с Playwright E2E на общем staging.
+# Лежит в проекте как .praxis/qa.yml; пакет его не читает, это образец заполнения.
+
+version: 1
+
+project:
+  name: my-erp
+  main_branch: master
+  ticket_pattern: "PRJ-\\d+"
+
+test_cases:
+  root: docs/test-cases
+  feature_catalog: docs/features
+  case_id: "TC-{code}-{nn}"
+  layers: [E2E, RSpec, manual]
+
+requirements:
+  sources: [.ba/, docs/specs/, docs/adr/, docs/api/]
+  observed: [e2e/docs/]
+
+layers:
+  unit:
+    framework: rspec
+    paths: [spec/, "engines/*/spec/"]
+    run: "bundle exec rspec {file}"
+  integration:
+    framework: rspec
+    paths: [spec/requests/, spec/features/]
+    run: "bundle exec rspec {file}"
+  e2e:
+    framework: playwright
+    dir: e2e
+    run: "yarn e2e {file}"
+    all: "yarn e2e"
+    lint: "yarn tsc-e2e && yarn eslint-e2e"
+    guide: e2e/AGENTS.md
+
+environment:
+  target: staging
+  base_url_env: E2E_STAGING_URL
+  data_prefix: "E2E-"
+  shared: true
+  roles_source: spec/support/shared_examples/authorization_examples.rb
+  access_denied:
+    web: 401
+    api: 403
+
+risk:
+  fix_pattern: "(^|[^a-z])(fix|bug|hotfix)|исправ|почин"
+  window_months: 12
+
+smoke:
+  budget_minutes: 10
+  e2e_case_seconds: 30
+
+ci:
+  system: gitlab
+  config: .gitlab/src/templates/pipeline.cue
+  generate: "just gen-gitlab-ci"
+  deploy_job: "deploy:staging"
+  notify: slack
+
+tms:
+  system: qase
+  project: PRJ

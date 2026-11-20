@@ -1,0 +1,75 @@
+# .praxis/qa.yml: всё, что пакет praxis-qa знает о проекте.
+# Скиллы и tc.rb читают только этот файл; путей, команд и имён проекта в пакете нет.
+# Пустое значение (~) значит «в проекте этого нет»: скилл скажет об этом и не будет угадывать.
+
+version: 1
+
+project:
+  name: my-app                     # для заголовков отчётов
+  main_branch: main                # от неё считается дифф ветки
+  ticket_pattern: "[A-Z]+-\\d+"    # номер задачи в коммитах и заголовках тестов
+
+# Репозиторий тест-кейсов: единственный источник истины (правило praxis.qa.test-case-repository)
+test_cases:
+  root: docs/test-cases
+  feature_catalog: ~               # каталог функций с кодами (например docs/features); ~ = код узла и есть код функции
+  case_id: "TC-{code}-{nn}"        # схема ID кейса
+  layers: [E2E, unit, integration, manual]   # допустимые значения поля layer кейса
+
+# Откуда берутся требования, в порядке убывания силы оракула
+requirements:
+  sources:                         # spec: утверждённые источники (оракул spec)
+    - .ba/                         # канон Praxis BA, критерии приёмки рабочих пакетов
+  observed: []                     # описания поведения стенда людьми (оракул observed)
+
+# Слои тестов. path: где лежат; run: команда прогона одного файла ({file}); all: всего набора
+layers:
+  unit:
+    framework: ~                   # rspec | jest | vitest | pytest | junit | go-test …
+    paths: []
+    run: ~
+  integration:
+    framework: ~
+    paths: []
+    run: ~
+  e2e:
+    framework: ~                   # playwright | cypress | selenium …
+    dir: ~                         # корень набора: tests, pages, components, fixtures
+    run: ~                         # прогон одного файла, {file}
+    all: ~
+    lint: ~                        # линт и типы набора (блокирующая проверка CI)
+    guide: ~                       # правила написания тестов проекта (если есть), читаются целиком
+
+# Где автотесты идут и какими данными
+environment:
+  target: ~                        # local | staging | preview: на чём гоняется E2E
+  base_url_env: ~                  # переменная с адресом стенда
+  data_prefix: "E2E-"              # всё, что создаёт тест, несёт префикс и убирается тестом
+  shared: true                     # стенд общий: один прогон за раз
+  roles_source: ~                  # где описаны роли и права (файл или каталог)
+  access_denied:                   # код отказа роли без права по слоям
+    web: 403
+    api: 403
+
+# Риск: вероятность по истории исправлений (tc.rb risk)
+risk:
+  fix_pattern: "(^|[^a-z])(fix|bug|hotfix)|исправ|почин"
+  window_months: 12
+
+# Smoke: ворота сборки (правило praxis.qa.smoke-and-regression)
+smoke:
+  budget_minutes: 10
+  e2e_case_seconds: 30
+
+# CI: куда скилл ci-wiring вписывает ворота
+ci:
+  system: ~                        # gitlab | github
+  config: ~                        # файл или исходник, из которого он генерируется
+  generate: ~                      # команда генерации, если конфиг собирается (cue, jsonnet …)
+  deploy_job: ~                    # джоб деплоя на стенд E2E (для прогона после деплоя)
+  notify: ~                        # куда шлётся итог прогона
+
+# Внешняя система управления тестами
+tms:
+  system: ~                        # qase | testrail | zephyr | ~
+  project: ~                       # код проекта в TMS; ID кейса пишется в поле qa_plan
