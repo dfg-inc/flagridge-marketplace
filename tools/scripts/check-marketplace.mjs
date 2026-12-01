@@ -3,7 +3,7 @@
  * Standalone consistency check of the marketplace content (no network, no sibling repositories, no Claude CLI):
  *   - marketplace.json and every plugin.json parse; names and versions agree with the marketplace version
  *   - every `dependencies` entry (marketplace entry or plugin.json) names a plugin in this marketplace
- *   - the bundle plugin depends on every other plugin; each role depends on praxis-runtime
+ *   - the bundle plugin depends on every other plugin; each role depends on flagridge-runtime
  *   - exactly one plugin ships an MCP server config
  *   - no absolute developer path and no obvious secret in shipped manifests/configs
  */
@@ -35,12 +35,12 @@ for (const entry of manifest.plugins) {
   if (entry.version !== version) bad(`${entry.name}: entry version ${entry.version} != marketplace ${version}`);
   const deps = [...(entry.dependencies ?? []), ...(plugin.dependencies ?? [])].map(depName);
   for (const dep of deps) if (!names.has(dep)) bad(`${entry.name}: dependency ${dep} is not in this marketplace`);
-  if (entry.name === "praxis") for (const other of names) if (other !== "praxis" && !deps.includes(other)) bad(`praxis does not depend on ${other}`);
-  if (/^praxis-(ba|architect|developer|quality)$/.test(entry.name) && !deps.includes("praxis-runtime")) bad(`${entry.name} does not depend on praxis-runtime`);
+  if (entry.name === "flagridge") for (const other of names) if (other !== "flagridge" && !deps.includes(other)) bad(`flagridge does not depend on ${other}`);
+  if (/^flagridge-(ba|architect|developer|quality)$/.test(entry.name) && !deps.includes("flagridge-runtime")) bad(`${entry.name} does not depend on flagridge-runtime`);
 }
 
 const withMcp = manifest.plugins.filter((p) => existsSync(join(root, p.source, ".mcp.json"))).map((p) => p.name);
-if (withMcp.join() !== "praxis-runtime") bad(`MCP server configs in: ${withMcp.join(", ") || "(none)"}; expected only praxis-runtime`);
+if (withMcp.join() !== "flagridge-runtime") bad(`MCP server configs in: ${withMcp.join(", ") || "(none)"}; expected only flagridge-runtime`);
 
 const scan = (dir) => {
   for (const name of readdirSync(dir)) {

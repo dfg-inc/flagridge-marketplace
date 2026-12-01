@@ -2,7 +2,7 @@
 # Isolated Claude Code install check. Does not read or write ~/.claude.
 set -eu
 root=$(CDPATH= cd -- "$(dirname -- "$0")/../.." && pwd)
-config=${PRAXIS_CLAUDE_CONFIG_DIR:-$(mktemp -d "${TMPDIR:-/tmp}/praxis-claude.XXXXXX")}
+config=${FLAGRIDGE_CLAUDE_CONFIG_DIR:-$(mktemp -d "${TMPDIR:-/tmp}/flagridge-claude.XXXXXX")}
 export CLAUDE_CONFIG_DIR="$config"
 manifest="$root/.claude-plugin/marketplace.json"
 status=PASS
@@ -23,12 +23,12 @@ say "claude: ${version:-unknown}"
 node -e '
 const fs = require("fs");
 const doc = JSON.parse(fs.readFileSync(process.argv[1], "utf8"));
-const names = new Set(["praxis-runtime", "praxis-ba", "praxis-architect", "praxis-developer", "praxis-quality"]);
-if (doc.name !== "praxis" || !Array.isArray(doc.plugins)) process.exit(1);
+const names = new Set(["flagridge-runtime", "flagridge-ba", "flagridge-architect", "flagridge-developer", "flagridge-quality"]);
+if (doc.name !== "flagridge" || !Array.isArray(doc.plugins)) process.exit(1);
 const got = new Set(doc.plugins.map((plugin) => plugin.name));
 for (const name of names) if (!got.has(name)) process.exit(1);
 for (const plugin of doc.plugins) {
-  if (plugin.name === "praxis-core") process.exit(1);
+  if (plugin.name === "flagridge-core") process.exit(1);
   if (!plugin.source || !plugin.description) process.exit(1);
 }
 ' "$manifest" || status=FAIL
@@ -46,14 +46,14 @@ else
   exit 1
 fi
 
-if claude plugin validate "$root" >/tmp/praxis-marketplace-validate.log 2>&1; then
+if claude plugin validate "$root" >/tmp/flagridge-marketplace-validate.log 2>&1; then
   say "PASS claude plugin validate"
 else
   say "FAIL claude plugin validate"
   exit 1
 fi
 
-if claude plugin marketplace add "$root" --scope user >/tmp/praxis-marketplace-add.log 2>&1; then
+if claude plugin marketplace add "$root" --scope user >/tmp/flagridge-marketplace-add.log 2>&1; then
   say "PASS marketplace add in $CLAUDE_CONFIG_DIR"
 else
   say "BLOCKED marketplace add"
@@ -61,8 +61,8 @@ else
   exit 2
 fi
 
-for name in praxis-runtime praxis-ba praxis-architect praxis-developer praxis-quality; do
-  if claude plugin install "${name}@praxis" --scope user >/tmp/praxis-install-${name}.log 2>&1; then
+for name in flagridge-runtime flagridge-ba flagridge-architect flagridge-developer flagridge-quality; do
+  if claude plugin install "${name}@flagridge" --scope user >/tmp/flagridge-install-${name}.log 2>&1; then
     say "PASS install ${name}"
   else
     say "FAIL install ${name}"

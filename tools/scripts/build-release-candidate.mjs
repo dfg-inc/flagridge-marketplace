@@ -27,12 +27,12 @@ const outDir = join(marketplaceRoot, "release-candidate");
 const pluginsOut = join(outDir, "plugins");
 
 const entries = [
-  { name: "praxis", repo: "praxis-marketplace", sourceRel: "plugins/praxis" },
-  { name: "praxis-ba", repo: "praxis-ba", sourceRel: "plugins/ba" },
-  { name: "praxis-architect", repo: "praxis-architect", sourceRel: "plugins/architect" },
-  { name: "praxis-developer", repo: "praxis-developer", sourceRel: "plugins/developer" },
-  { name: "praxis-quality", repo: "praxis-quality", sourceRel: "plugins/quality" },
-  { name: "praxis-runtime", repo: "praxis-runtime", sourceRel: "plugins/runtime" },
+  { name: "flagridge", repo: "flagridge-marketplace", sourceRel: "plugins/flagridge" },
+  { name: "flagridge-ba", repo: "flagridge-ba", sourceRel: "plugins/ba" },
+  { name: "flagridge-architect", repo: "flagridge-architect", sourceRel: "plugins/architect" },
+  { name: "flagridge-developer", repo: "flagridge-developer", sourceRel: "plugins/developer" },
+  { name: "flagridge-quality", repo: "flagridge-quality", sourceRel: "plugins/quality" },
+  { name: "flagridge-runtime", repo: "flagridge-runtime", sourceRel: "plugins/runtime" },
 ];
 
 function git(repoPath, args) {
@@ -106,8 +106,8 @@ for (const entry of entries) {
     dirtyWorkingTree: Boolean(dirty),
     dirtySummary: dirty ? dirty.split("\n").slice(0, 20) : [],
     skills: listSkills(dest),
-    runtimeExecutables: existsSync(join(dest, "server/praxis-mcp.cjs"))
-      ? ["server/praxis-mcp.cjs"]
+    runtimeExecutables: existsSync(join(dest, "server/flagridge-mcp.cjs"))
+      ? ["server/flagridge-mcp.cjs"]
       : [],
     mcpConfig: existsSync(join(dest, ".mcp.json")),
     artifactChecksum: `sha256:${artifactDigest.digest("hex")}`,
@@ -127,7 +127,7 @@ const host = {
 };
 
 const manifest = {
-  contract: "praxis.marketplace.release-candidate",
+  contract: "flagridge.marketplace.release-candidate",
   version: 1,
   builtAt: new Date().toISOString(),
   host,

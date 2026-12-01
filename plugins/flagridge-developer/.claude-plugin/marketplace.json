@@ -1,0 +1,15 @@
+{
+  "name": "flagridge",
+  "owner": {
+    "name": "dfuture-co"
+  },
+  "description": "Flagridge Phase 1 marketplace entry for flagridge-developer.",
+  "plugins": [
+    {
+      "name": "flagridge-developer",
+      "source": "./",
+      "description": "Flagridge Developer — plans, TDD, repair loop, MR intention.",
+      "version": "0.1.0-alpha.49.3"
+    }
+  ]
+}

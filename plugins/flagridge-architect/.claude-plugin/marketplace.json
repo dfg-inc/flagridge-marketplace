@@ -1,0 +1,15 @@
+{
+  "name": "flagridge",
+  "owner": {
+    "name": "dfuture-co"
+  },
+  "description": "Flagridge Phase 1 marketplace entry for flagridge-architect.",
+  "plugins": [
+    {
+      "name": "flagridge-architect",
+      "source": "./",
+      "description": "Flagridge Architect — design packages, decisions, NFR budgets, platform contracts.",
+      "version": "0.1.0-alpha.49.3"
+    }
+  ]
+}

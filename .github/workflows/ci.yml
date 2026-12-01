@@ -1,4 +1,4 @@
-name: Praxis Marketplace CI
+name: Flagridge Marketplace CI
 
 on:
   push:

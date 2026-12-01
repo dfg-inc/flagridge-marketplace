@@ -1,10 +1,10 @@
 #!/usr/bin/env bash
-# Fresh checkout portability test: copy only praxis-marketplace contents.
+# Fresh checkout portability test: copy only flagridge-marketplace contents.
 # Does not modify ~/.claude when CLAUDE_CONFIG_DIR is set.
 set -eu
 src=$(CDPATH= cd -- "$(dirname -- "$0")/../.." && pwd)
-stage=$(mktemp -d "${TMPDIR:-/tmp}/praxis-marketplace-clean.XXXXXX")
-config=${PRAXIS_CLAUDE_CONFIG_DIR:-$(mktemp -d "${TMPDIR:-/tmp}/praxis-claude.XXXXXX")}
+stage=$(mktemp -d "${TMPDIR:-/tmp}/flagridge-marketplace-clean.XXXXXX")
+config=${FLAGRIDGE_CLAUDE_CONFIG_DIR:-$(mktemp -d "${TMPDIR:-/tmp}/flagridge-claude.XXXXXX")}
 export CLAUDE_CONFIG_DIR="$config"
 
 rsync -a --exclude node_modules --exclude .git "$src/" "$stage/"
@@ -27,15 +27,15 @@ PY
 
 claude plugin validate "$stage"
 claude plugin marketplace add "$stage" --scope user
-for name in praxis-runtime praxis-ba praxis-architect praxis-developer praxis-quality; do
-  claude plugin install "${name}@praxis" --scope user
+for name in flagridge-runtime flagridge-ba flagridge-architect flagridge-developer flagridge-quality; do
+  claude plugin install "${name}@flagridge" --scope user
   echo "PASS install $name"
 done
 
 # Runtime MCP must exist in the installed cache and start
-mcp=$(find "$CLAUDE_CONFIG_DIR/plugins/cache" -name praxis-mcp.cjs | head -1)
+mcp=$(find "$CLAUDE_CONFIG_DIR/plugins/cache" -name flagridge-mcp.cjs | head -1)
 if [ -z "$mcp" ]; then
-  echo "FAIL praxis-mcp.cjs not installed"
+  echo "FAIL flagridge-mcp.cjs not installed"
   exit 1
 fi
 node - <<'NODE' "$mcp"
@@ -56,11 +56,11 @@ setTimeout(() => {
 }, 200);
 setTimeout(() => {
   child.kill("SIGTERM");
-  if (!err.includes("[praxis-mcp] ready")) {
+  if (!err.includes("[flagridge-mcp] ready")) {
     console.error(err);
     process.exit(1);
   }
-  const count = (out.match(/"name":"praxis_/g) || []).length;
+  const count = (out.match(/"name":"flagridge_/g) || []).length;
   if (count < 10) {
     console.error("too few tools", count, out.slice(0, 300));
     process.exit(1);
@@ -70,8 +70,8 @@ setTimeout(() => {
 NODE
 
 # Skills discovery
-claude plugin details praxis-ba@praxis | head -20
-claude plugin details praxis-runtime@praxis | head -20
+claude plugin details flagridge-ba@flagridge | head -20
+claude plugin details flagridge-runtime@flagridge | head -20
 
 echo "stage=$stage"
 echo "config=$CLAUDE_CONFIG_DIR"

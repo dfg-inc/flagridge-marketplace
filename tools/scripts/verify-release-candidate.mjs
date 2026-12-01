@@ -3,9 +3,9 @@
  * Is what you are about to install (or what is already installed) the current source?
  *
  *   node tools/scripts/verify-release-candidate.mjs
- *       [--split-root=<dir containing the praxis-* repos>]
+ *       [--split-root=<dir containing the flagridge-* repos>]
  *       [--rc=<release-candidate dir>]
- *       [--installed-extension=<Claude Extensions/local.mcpb.dfuture-co.praxis-runtime>]
+ *       [--installed-extension=<Claude Extensions/local.mcpb.dfuture-co.flagridge-runtime>]
  *       [--installed-plugins=<dir holding plugin_* directories>]
  *       [--strict-installed] [--json]
  *
@@ -22,12 +22,12 @@ import { dirname, join, relative, resolve, sep } from "node:path";
 import { fileURLToPath } from "node:url";
 
 const ENTRIES = [
-  { name: "praxis", sourceRel: "praxis-marketplace/plugins/praxis" },
-  { name: "praxis-ba", sourceRel: "praxis-ba/plugins/ba" },
-  { name: "praxis-architect", sourceRel: "praxis-architect/plugins/architect" },
-  { name: "praxis-developer", sourceRel: "praxis-developer/plugins/developer" },
-  { name: "praxis-quality", sourceRel: "praxis-quality/plugins/quality" },
-  { name: "praxis-runtime", sourceRel: "praxis-runtime/plugins/runtime" },
+  { name: "flagridge", sourceRel: "flagridge-marketplace/plugins/flagridge" },
+  { name: "flagridge-ba", sourceRel: "flagridge-ba/plugins/ba" },
+  { name: "flagridge-architect", sourceRel: "flagridge-architect/plugins/architect" },
+  { name: "flagridge-developer", sourceRel: "flagridge-developer/plugins/developer" },
+  { name: "flagridge-quality", sourceRel: "flagridge-quality/plugins/quality" },
+  { name: "flagridge-runtime", sourceRel: "flagridge-runtime/plugins/runtime" },
 ];
 const RC_ONLY = new Set(["FILES.sha256.json"]);
 
@@ -86,8 +86,8 @@ export function verify({ splitRoot, rc, installedExtension, installedPlugins }) 
   }
 
   if (installedExtension) {
-    const installed = join(installedExtension, "server", "praxis-mcp.cjs");
-    const source = join(splitRoot, "praxis-runtime/plugins/runtime/server/praxis-mcp.cjs");
+    const installed = join(installedExtension, "server", "flagridge-mcp.cjs");
+    const source = join(splitRoot, "flagridge-runtime/plugins/runtime/server/flagridge-mcp.cjs");
     if (!existsSync(installed)) {
       report.installedExtension = { path: installed, problem: "not found" };
       report.installedMismatch = true;
@@ -103,7 +103,7 @@ export function verify({ splitRoot, rc, installedExtension, installedPlugins }) 
       const manifest = join(installedPlugins, dir, ".claude-plugin", "plugin.json");
       if (!existsSync(manifest)) continue;
       const name = JSON.parse(readFileSync(manifest, "utf8")).name;
-      const entry = ENTRIES.find((item) => item.name === name && item.name !== "praxis-runtime" && item.name !== "praxis");
+      const entry = ENTRIES.find((item) => item.name === name && item.name !== "flagridge-runtime" && item.name !== "flagridge");
       if (!entry) continue;
       const source = join(splitRoot, entry.sourceRel);
       const have = skills(join(installedPlugins, dir));

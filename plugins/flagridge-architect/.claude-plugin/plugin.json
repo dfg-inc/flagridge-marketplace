@@ -1,0 +1,17 @@
+{
+  "name": "flagridge-architect",
+  "version": "0.1.0-alpha.49.3",
+  "description": "Flagridge Architect — technical design, Work Packages, and Developer handoff from BA-ready epics.",
+  "author": {
+    "name": "dfuture-co"
+  },
+  "license": "Apache-2.0",
+  "keywords": [
+    "flagridge",
+    "architect",
+    "architecture",
+    "design",
+    "nfr"
+  ],
+  "defaultEnabled": true
+}

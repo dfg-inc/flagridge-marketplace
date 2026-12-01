@@ -1,4 +1,4 @@
-# praxis-marketplace: plugin distribution repository. No site is built here (the site lives in praxis-website).
+# flagridge-marketplace: plugin distribution repository. No site is built here (the site lives in flagridge-website).
 stages:
   - verify
 

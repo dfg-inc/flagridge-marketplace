@@ -1,0 +1,17 @@
+{
+  "name": "flagridge",
+  "version": "0.1.0-alpha.49.3",
+  "description": "Flagridge: requirements, architecture, implementation and verification as one local workflow. Installs Flagridge Runtime and the BA, Architect, Developer and Quality roles.",
+  "author": {
+    "name": "dfuture-co"
+  },
+  "license": "Apache-2.0",
+  "keywords": ["flagridge", "requirements", "architecture", "workflow", "quality"],
+  "dependencies": [
+    "flagridge-runtime",
+    "flagridge-ba",
+    "flagridge-architect",
+    "flagridge-developer",
+    "flagridge-quality"
+  ]
+}

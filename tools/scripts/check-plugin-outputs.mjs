@@ -2,9 +2,9 @@
 /**
  * The installable plugins must carry their generated build outputs, tracked in git, and work with no npm install:
  *   1. no file under plugins/ is untracked or ignored (a .gitignore rule once dropped BA canon-graph/dist silently)
- *   2. BA: canon-graph/dist is present and bin/praxis-ba.cjs (the CLI the BA skills call) runs in a bare directory
+ *   2. BA: canon-graph/dist is present and bin/flagridge-ba.cjs (the CLI the BA skills call) runs in a bare directory
  *   3. every role plugin ships tools/session-bootstrap.cjs and it runs
- *   4. Runtime: server/praxis-mcp.cjs starts (stdio) and reports ready
+ *   4. Runtime: server/flagridge-mcp.cjs starts (stdio) and reports ready
  *   5. every ${CLAUDE_PLUGIN_ROOT}/<path> a skill, hook or agent mentions exists in that plugin
  *   6. no absolute developer path in a shipped build output
  * Needs only Node and git (when run inside a git checkout). No network, no Claude CLI.
@@ -41,46 +41,46 @@ if (inGit) {
   proven.push("every file under plugins/ is tracked (nothing ignored or untracked)");
 }
 
-const work = mkdtempSync(join(tmpdir(), "praxis-outputs-"));
+const work = mkdtempSync(join(tmpdir(), "flagridge-outputs-"));
 try {
   // 2. BA CLI
-  const ba = join(plugins, "praxis-ba");
+  const ba = join(plugins, "flagridge-ba");
   const distFiles = existsSync(join(ba, "canon-graph/dist")) ? walk(join(ba, "canon-graph/dist")) : [];
-  if (!distFiles.some((file) => file.endsWith("cli.js"))) bad("praxis-ba: canon-graph/dist/cli.js is missing");
-  const cli = join(ba, "bin/praxis-ba.cjs");
-  if (!existsSync(cli) || !existsSync(join(ba, "bin/praxis-ba.bundle.mjs"))) bad("praxis-ba: bin/praxis-ba.cjs (self-contained CLI) is missing");
+  if (!distFiles.some((file) => file.endsWith("cli.js"))) bad("flagridge-ba: canon-graph/dist/cli.js is missing");
+  const cli = join(ba, "bin/flagridge-ba.cjs");
+  if (!existsSync(cli) || !existsSync(join(ba, "bin/flagridge-ba.bundle.mjs"))) bad("flagridge-ba: bin/flagridge-ba.cjs (self-contained CLI) is missing");
   else {
     const bare = mkdtempSync(join(work, "canon-"));
     // a new project has no canon: the CLI says what to do, and `init` creates it from the installed plugin alone
     const before = run(process.execPath, [cli, "status", "--repo", bare], { cwd: bare, env: { PATH: process.env.PATH } });
-    if (!/no canon here: run praxis-ba init/.test(`${before.stdout}${before.stderr}`)) bad(`praxis-ba: status on a directory without a canon must say to run init: ${(before.stdout + before.stderr).slice(0, 200)}`);
+    if (!/no canon here: run flagridge-ba init/.test(`${before.stdout}${before.stderr}`)) bad(`flagridge-ba: status on a directory without a canon must say to run init: ${(before.stdout + before.stderr).slice(0, 200)}`);
     const init = run(process.execPath, [cli, "init", "--repo", bare], { cwd: bare, env: { PATH: process.env.PATH } });
-    if (init.status !== 0) bad(`praxis-ba: init failed: ${(init.stderr || init.stdout).slice(0, 200)}`);
+    if (init.status !== 0) bad(`flagridge-ba: init failed: ${(init.stderr || init.stdout).slice(0, 200)}`);
     const status = run(process.execPath, [cli, "status", "--repo", bare], { cwd: bare, env: { PATH: process.env.PATH } });
-    if (status.status !== 0 && !/VERIFY-OK/.test(status.stdout)) bad(`praxis-ba: the CLI did not run in a bare directory: ${(status.stderr || status.stdout).slice(0, 200)}`);
-    else if (!/VERIFY-OK/.test(status.stdout)) bad(`praxis-ba: unexpected CLI output: ${status.stdout.slice(0, 200)}`);
-    else proven.push(`BA validator CLI runs with no node_modules (canon-graph/dist: ${distFiles.length} files; bin/praxis-ba.cjs)`);
+    if (status.status !== 0 && !/VERIFY-OK/.test(status.stdout)) bad(`flagridge-ba: the CLI did not run in a bare directory: ${(status.stderr || status.stdout).slice(0, 200)}`);
+    else if (!/VERIFY-OK/.test(status.stdout)) bad(`flagridge-ba: unexpected CLI output: ${status.stdout.slice(0, 200)}`);
+    else proven.push(`BA validator CLI runs with no node_modules (canon-graph/dist: ${distFiles.length} files; bin/flagridge-ba.cjs)`);
   }
 
   // 3. session-bootstrap of every role
   for (const role of ["ba", "architect", "developer", "quality"]) {
-    const script = join(plugins, `praxis-${role}`, "tools/session-bootstrap.cjs");
+    const script = join(plugins, `flagridge-${role}`, "tools/session-bootstrap.cjs");
     if (!existsSync(script)) {
-      bad(`praxis-${role}: tools/session-bootstrap.cjs is missing`);
+      bad(`flagridge-${role}: tools/session-bootstrap.cjs is missing`);
       continue;
     }
     const dir = mkdtempSync(join(work, `${role}-`));
     const result = run(process.execPath, [script, dir], { cwd: dir, env: { PATH: process.env.PATH } });
-    if (result.status !== 0) bad(`praxis-${role}: session-bootstrap.cjs failed: ${(result.stderr || result.stdout).slice(0, 200)}`);
+    if (result.status !== 0) bad(`flagridge-${role}: session-bootstrap.cjs failed: ${(result.stderr || result.stdout).slice(0, 200)}`);
   }
   proven.push("session-bootstrap.cjs of BA, Architect, Developer and Quality runs");
 
   // 4. Runtime bundle starts
-  const bundle = join(plugins, "praxis-runtime/server/praxis-mcp.cjs");
-  if (!existsSync(bundle)) bad("praxis-runtime: server/praxis-mcp.cjs is missing");
+  const bundle = join(plugins, "flagridge-runtime/server/flagridge-mcp.cjs");
+  if (!existsSync(bundle)) bad("flagridge-runtime: server/flagridge-mcp.cjs is missing");
   else {
     const ready = await new Promise((resolveReady) => {
-      const child = spawn(process.execPath, [bundle, "--role", "runtime"], { cwd: work, env: { PATH: process.env.PATH, PRAXIS_STATE_HOME: join(work, "state") }, stdio: ["pipe", "ignore", "pipe"] });
+      const child = spawn(process.execPath, [bundle, "--role", "runtime"], { cwd: work, env: { PATH: process.env.PATH, FLAGRIDGE_STATE_HOME: join(work, "state") }, stdio: ["pipe", "ignore", "pipe"] });
       let text = "";
       const finish = (value) => {
         child.kill();
@@ -89,17 +89,17 @@ try {
       const timer = setTimeout(() => finish(false), 10_000);
       child.stderr.on("data", (chunk) => {
         text += chunk;
-        if (text.includes("[praxis-mcp] ready")) {
+        if (text.includes("[flagridge-mcp] ready")) {
           clearTimeout(timer);
           finish(true);
         }
       });
       child.on("exit", () => {
         clearTimeout(timer);
-        resolveReady(text.includes("[praxis-mcp] ready"));
+        resolveReady(text.includes("[flagridge-mcp] ready"));
       });
     });
-    if (!ready) bad("praxis-runtime: the bundle did not report ready on stdio");
+    if (!ready) bad("flagridge-runtime: the bundle did not report ready on stdio");
     else proven.push("Runtime bundle starts from the plugin directory with no npm install");
   }
 
@@ -121,7 +121,7 @@ try {
   proven.push(`${references} \${CLAUDE_PLUGIN_ROOT}/... references in skills, hooks and MCP config all resolve`);
 
   // 6. no developer paths in shipped build outputs
-  for (const path of [join(ba, "bin/praxis-ba.bundle.mjs"), join(plugins, "praxis-runtime/server/praxis-mcp.cjs"), ...["ba", "architect", "developer", "quality"].map((role) => join(plugins, `praxis-${role}/tools/session-bootstrap.cjs`))]) {
+  for (const path of [join(ba, "bin/flagridge-ba.bundle.mjs"), join(plugins, "flagridge-runtime/server/flagridge-mcp.cjs"), ...["ba", "architect", "developer", "quality"].map((role) => join(plugins, `flagridge-${role}/tools/session-bootstrap.cjs`))]) {
     if (existsSync(path) && /\/Users\/[a-z][a-z0-9_-]*\//i.test(readFileSync(path, "utf8"))) bad(`absolute developer path in ${path.replace(root + "/", "")}`);
   }
   proven.push("no absolute developer path in the shipped build outputs");

@@ -14,11 +14,11 @@ const splitRoot = resolve(marketplaceRoot, "..");
 const pluginsDir = join(marketplaceRoot, "plugins");
 
 const entries = [
-  { name: "praxis-ba", source: join(splitRoot, "praxis-ba/plugins/ba") },
-  { name: "praxis-architect", source: join(splitRoot, "praxis-architect/plugins/architect") },
-  { name: "praxis-developer", source: join(splitRoot, "praxis-developer/plugins/developer") },
-  { name: "praxis-quality", source: join(splitRoot, "praxis-quality/plugins/quality") },
-  { name: "praxis-runtime", source: join(splitRoot, "praxis-runtime/plugins/runtime") },
+  { name: "flagridge-ba", source: join(splitRoot, "flagridge-ba/plugins/ba") },
+  { name: "flagridge-architect", source: join(splitRoot, "flagridge-architect/plugins/architect") },
+  { name: "flagridge-developer", source: join(splitRoot, "flagridge-developer/plugins/developer") },
+  { name: "flagridge-quality", source: join(splitRoot, "flagridge-quality/plugins/quality") },
+  { name: "flagridge-runtime", source: join(splitRoot, "flagridge-runtime/plugins/runtime") },
 ];
 
 mkdirSync(pluginsDir, { recursive: true });
@@ -33,7 +33,7 @@ for (const entry of entries) {
     recursive: true,
     filter: (src) => !src.includes("node_modules") && !src.includes("/.git/"),
   });
-  // The source bootstrap imports @praxis/plugin-sdk, which an installed plugin does not have. Ship a
+  // The source bootstrap imports @flagridge/plugin-sdk, which an installed plugin does not have. Ship a
   // self-contained .cjs next to it, bundled from the source repository where the SDK resolves.
   const bootstrap = join(entry.source, "tools", "session-bootstrap.mjs");
   if (existsSync(bootstrap)) {
@@ -49,14 +49,14 @@ for (const entry of entries) {
       define: { "import.meta.url": "__import_meta_url" },
     });
   }
-  // BA skills (ba-lint, approve-plan, accept ...) call ${CLAUDE_PLUGIN_ROOT}/bin/praxis-ba.cjs. The canon-graph CLI needs
+  // BA skills (ba-lint, approve-plan, accept ...) call ${CLAUDE_PLUGIN_ROOT}/bin/flagridge-ba.cjs. The canon-graph CLI needs
   // zod, yaml and gray-matter, which an installed plugin does not have, so ship it as one self-contained file.
-  const baCli = join(entry.source, "canon-graph", "bin", "praxis-ba.mjs");
-  if (entry.name === "praxis-ba" && existsSync(baCli)) {
-    // The entry uses top-level await, so it is bundled as ESM; bin/praxis-ba.cjs is the path the skills call.
+  const baCli = join(entry.source, "canon-graph", "bin", "flagridge-ba.mjs");
+  if (entry.name === "flagridge-ba" && existsSync(baCli)) {
+    // The entry uses top-level await, so it is bundled as ESM; bin/flagridge-ba.cjs is the path the skills call.
     esbuild.buildSync({
       entryPoints: [baCli],
-      outfile: join(dest, "bin", "praxis-ba.bundle.mjs"),
+      outfile: join(dest, "bin", "flagridge-ba.bundle.mjs"),
       bundle: true,
       platform: "node",
       target: "node20",
@@ -65,8 +65,8 @@ for (const entry of entries) {
       banner: { js: "import { createRequire as __createRequire } from 'node:module'; const require = __createRequire(import.meta.url);" },
     });
     writeFileSync(
-      join(dest, "bin", "praxis-ba.cjs"),
-      "#!/usr/bin/env node\n// Self-contained praxis-ba CLI (canon-graph bundled; no node_modules needed).\nimport(require('node:url').pathToFileURL(require('node:path').join(__dirname, 'praxis-ba.bundle.mjs')).href).catch((error) => {\n  console.error(error && error.stack ? error.stack : String(error));\n  process.exit(1);\n});\n",
+      join(dest, "bin", "flagridge-ba.cjs"),
+      "#!/usr/bin/env node\n// Self-contained flagridge-ba CLI (canon-graph bundled; no node_modules needed).\nimport(require('node:url').pathToFileURL(require('node:path').join(__dirname, 'flagridge-ba.bundle.mjs')).href).catch((error) => {\n  console.error(error && error.stack ? error.stack : String(error));\n  process.exit(1);\n});\n",
     );
   }
   const st = lstatSync(dest);

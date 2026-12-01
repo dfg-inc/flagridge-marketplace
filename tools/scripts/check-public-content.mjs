@@ -4,7 +4,7 @@
  * archives. Scans the CONTENT of what users receive, not only source files:
  *   - this repository's tracked tree (plugins/, .claude-plugin/, root documents);
  *   - when the sibling repositories are checked out next to this one: the extracted Runtime .mcpb, the four role ZIPs and
- *     every vendored @praxis/*.tgz.
+ *     every vendored @flagridge/*.tgz.
  * Fails on developer home paths, internal hosts, the unconfirmed corporate knowledge dataset (labels and files), a
  * withdrawn personal address, secret shapes and .env/key files; and requires LICENSE (Apache-2.0 text), NOTICE and
  * the Apache-2.0 / dfuture-co declarations in each plugin and archive manifest.
@@ -117,7 +117,7 @@ requireLicenseFiles(root, "repository root");
 notes.push(`marketplace tree: ${count} files`);
 
 // 2. release archives and vendored packages, when the sibling repositories are present
-const work = mkdtempSync(join(tmpdir(), "praxis-public-content-"));
+const work = mkdtempSync(join(tmpdir(), "flagridge-public-content-"));
 function extract(kind, archive, dest) {
   const r = kind === "zip"
     ? spawnSync("unzip", ["-oq", archive, "-d", dest], { encoding: "utf8" })
@@ -126,14 +126,14 @@ function extract(kind, archive, dest) {
 }
 try {
   const archives = [];
-  const mcpb = join(split, "praxis-runtime/claude-extensions/praxis-runtime.mcpb");
+  const mcpb = join(split, "flagridge-runtime/claude-extensions/flagridge-runtime.mcpb");
   if (existsSync(mcpb)) archives.push({ kind: "zip", file: mcpb, role: "mcpb" });
   for (const r of ["ba", "architect", "developer", "quality"]) {
-    const z = join(split, `praxis-${r}/claude-plugins/praxis-${r}.zip`);
+    const z = join(split, `flagridge-${r}/claude-plugins/flagridge-${r}.zip`);
     if (existsSync(z)) archives.push({ kind: "zip", file: z, role: "zip" });
   }
   for (const repo of ["core", "runtime", "ba", "architect", "developer", "quality"]) {
-    const v = join(split, `praxis-${repo}/vendor`);
+    const v = join(split, `flagridge-${repo}/vendor`);
     if (!existsSync(v)) continue;
     for (const f of readdirSync(v)) if (f.endsWith(".tgz")) archives.push({ kind: "tgz", file: join(v, f), role: "tgz" });
   }
@@ -153,7 +153,7 @@ try {
     } else if (a.role === "zip") {
       requireLicenseFiles(base, label);
       checkManifest(join(base, ".claude-plugin", "plugin.json"), label);
-      if (label.includes("praxis-ba")) {
+      if (label.includes("flagridge-ba")) {
         const tpn = join(base, "THIRD-PARTY-NOTICES.md");
         if (!existsSync(tpn) || !readFileSync(tpn, "utf8").includes("Matt Pocock")) fail(label, "BA archive lacks the MIT notice for the adapted grill-cr text");
       }
