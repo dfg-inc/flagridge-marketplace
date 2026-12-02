@@ -43,7 +43,7 @@ Protected actions (commits, pushes, Jira writes, confirming Stories and decision
 
 An acceptance in a Work Item (an accepted criterion, a confirmed story or decision, an approved service) counts only when Flagridge recorded it outside the repository after that dialog; one written into the file does not. After updating from an earlier version, accept again in the review what you had accepted. Flagridge never reports an approval as verified by a person.
 
-Release notes: [RELEASE-NOTES-0.1.0-alpha.49.3.md](RELEASE-NOTES-0.1.0-alpha.49.3.md), a security patch: update every Flagridge plugin. Earlier: [0.1.0-alpha.49.2](RELEASE-NOTES-0.1.0-alpha.49.2.md), [0.1.0-alpha.49.1](RELEASE-NOTES-0.1.0-alpha.49.1.md), [0.1.0-alpha.49](RELEASE-NOTES-0.1.0-alpha.49.md).
+Release notes: [RELEASE-NOTES-0.1.0-alpha.50.md](RELEASE-NOTES-0.1.0-alpha.50.md), the rename from Praxis to Flagridge (breaking: update every plugin and rename your settings). Earlier: [0.1.0-alpha.49.3](RELEASE-NOTES-0.1.0-alpha.49.3.md), [0.1.0-alpha.49.2](RELEASE-NOTES-0.1.0-alpha.49.2.md), [0.1.0-alpha.49.1](RELEASE-NOTES-0.1.0-alpha.49.1.md), [0.1.0-alpha.49](RELEASE-NOTES-0.1.0-alpha.49.md).
 
 ## Maintainers
 

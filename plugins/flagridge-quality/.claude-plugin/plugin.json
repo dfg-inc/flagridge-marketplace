@@ -1,6 +1,6 @@
 {
   "name": "flagridge-quality",
-  "version": "0.1.0-alpha.49.3",
+  "version": "0.1.0-alpha.50",
   "description": "Flagridge Quality — ensure the QA runtime, verify a Work Package, and record Jira results (including localized Bug types).",
   "author": {
     "name": "dfuture-co"

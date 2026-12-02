@@ -5,14 +5,14 @@
   },
   "metadata": {
     "description": "Flagridge: requirements, architecture, implementation and verification as one local workflow. Install the 'flagridge' plugin for the full set, or a single role.",
-    "version": "0.1.0-alpha.49.3"
+    "version": "0.1.0-alpha.50"
   },
   "plugins": [
     {
       "name": "flagridge",
       "source": "./plugins/flagridge",
       "description": "The complete Flagridge set: Runtime plus BA, Architect, Developer and Quality roles. Add this one plugin; the rest install as its dependencies.",
-      "version": "0.1.0-alpha.49.3",
+      "version": "0.1.0-alpha.50",
       "category": "workflow",
       "dependencies": [
         "flagridge-runtime",
@@ -26,13 +26,13 @@
       "name": "flagridge-runtime",
       "source": "./plugins/flagridge-runtime",
       "description": "Flagridge Runtime: the local MCP server (flagridge_* tools) used by every role. Installed automatically with any role plugin. Claude Desktop Chat uses the separate flagridge-runtime.mcpb.",
-      "version": "0.1.0-alpha.49.3"
+      "version": "0.1.0-alpha.50"
     },
     {
       "name": "flagridge-ba",
       "source": "./plugins/flagridge-ba",
       "description": "Business analysis skills, including local capture without Jira.",
-      "version": "0.1.0-alpha.49.3",
+      "version": "0.1.0-alpha.50",
       "dependencies": [
         "flagridge-runtime"
       ]
@@ -41,7 +41,7 @@
       "name": "flagridge-architect",
       "source": "./plugins/flagridge-architect",
       "description": "Architecture decisions. Approving a decision does not confirm story behavior.",
-      "version": "0.1.0-alpha.49.3",
+      "version": "0.1.0-alpha.50",
       "dependencies": [
         "flagridge-runtime"
       ]
@@ -50,7 +50,7 @@
       "name": "flagridge-developer",
       "source": "./plugins/flagridge-developer",
       "description": "Implementation skills for accepted work packages.",
-      "version": "0.1.0-alpha.49.3",
+      "version": "0.1.0-alpha.50",
       "dependencies": [
         "flagridge-runtime"
       ]
@@ -59,7 +59,7 @@
       "name": "flagridge-quality",
       "source": "./plugins/flagridge-quality",
       "description": "Verification skills. Verdicts stay separate from story confirmation.",
-      "version": "0.1.0-alpha.49.3",
+      "version": "0.1.0-alpha.50",
       "dependencies": [
         "flagridge-runtime"
       ]

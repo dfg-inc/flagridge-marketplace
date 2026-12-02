@@ -1,6 +1,6 @@
 {
   "name": "@flagridge/developer",
-  "version": "0.1.0-alpha.49.3",
+  "version": "0.1.0-alpha.50",
   "private": true,
   "description": "flagridge-developer Claude Code plugin",
   "license": "Apache-2.0",
@@ -14,7 +14,7 @@
     "test": "vitest run"
   },
   "dependencies": {
-    "@flagridge/plugin-sdk": "file:../../vendor/flagridge-plugin-sdk-0.1.0-alpha.49.3.tgz"
+    "@flagridge/plugin-sdk": "file:../../vendor/flagridge-plugin-sdk-0.1.0-alpha.50.tgz"
   },
   "devDependencies": {
     "vitest": "^3.2.4"

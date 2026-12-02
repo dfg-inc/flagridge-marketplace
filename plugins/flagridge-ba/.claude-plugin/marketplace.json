@@ -9,7 +9,7 @@
       "name": "flagridge-ba",
       "source": "./",
       "description": "Flagridge BA plugin — md-first requirements canon with canon-graph CLI.",
-      "version": "0.1.0-alpha.49.3"
+      "version": "0.1.0-alpha.50"
     }
   ]
 }

@@ -30,9 +30,9 @@ var __toESM = (mod, isNodeMode, target) => (target = mod != null ? __create(__ge
   mod
 ));
 
-// ../role-ba/node_modules/kind-of/index.js
+// ../flagridge-ba/node_modules/kind-of/index.js
 var require_kind_of = __commonJS({
-  "../role-ba/node_modules/kind-of/index.js"(exports2, module2) {
+  "../flagridge-ba/node_modules/kind-of/index.js"(exports2, module2) {
     var toString = Object.prototype.toString;
     module2.exports = function kindOf(val) {
       if (val === void 0) return "undefined";
@@ -146,9 +146,9 @@ var require_kind_of = __commonJS({
   }
 });
 
-// ../role-ba/node_modules/is-extendable/index.js
+// ../flagridge-ba/node_modules/is-extendable/index.js
 var require_is_extendable = __commonJS({
-  "../role-ba/node_modules/is-extendable/index.js"(exports2, module2) {
+  "../flagridge-ba/node_modules/is-extendable/index.js"(exports2, module2) {
     "use strict";
     module2.exports = function isExtendable(val) {
       return typeof val !== "undefined" && val !== null && (typeof val === "object" || typeof val === "function");
@@ -156,9 +156,9 @@ var require_is_extendable = __commonJS({
   }
 });
 
-// ../role-ba/node_modules/extend-shallow/index.js
+// ../flagridge-ba/node_modules/extend-shallow/index.js
 var require_extend_shallow = __commonJS({
-  "../role-ba/node_modules/extend-shallow/index.js"(exports2, module2) {
+  "../flagridge-ba/node_modules/extend-shallow/index.js"(exports2, module2) {
     "use strict";
     var isObject = require_is_extendable();
     module2.exports = function extend(o) {
@@ -187,9 +187,9 @@ var require_extend_shallow = __commonJS({
   }
 });
 
-// ../role-ba/node_modules/section-matter/index.js
+// ../flagridge-ba/node_modules/section-matter/index.js
 var require_section_matter = __commonJS({
-  "../role-ba/node_modules/section-matter/index.js"(exports2, module2) {
+  "../flagridge-ba/node_modules/section-matter/index.js"(exports2, module2) {
     "use strict";
     var typeOf = require_kind_of();
     var extend = require_extend_shallow();
@@ -294,9 +294,9 @@ var require_section_matter = __commonJS({
   }
 });
 
-// ../role-ba/node_modules/js-yaml/lib/js-yaml/common.js
+// ../flagridge-ba/node_modules/js-yaml/lib/js-yaml/common.js
 var require_common = __commonJS({
-  "../role-ba/node_modules/js-yaml/lib/js-yaml/common.js"(exports2, module2) {
+  "../flagridge-ba/node_modules/js-yaml/lib/js-yaml/common.js"(exports2, module2) {
     "use strict";
     function isNothing(subject) {
       return typeof subject === "undefined" || subject === null;
@@ -339,9 +339,9 @@ var require_common = __commonJS({
   }
 });
 
-// ../role-ba/node_modules/js-yaml/lib/js-yaml/exception.js
+// ../flagridge-ba/node_modules/js-yaml/lib/js-yaml/exception.js
 var require_exception = __commonJS({
-  "../role-ba/node_modules/js-yaml/lib/js-yaml/exception.js"(exports2, module2) {
+  "../flagridge-ba/node_modules/js-yaml/lib/js-yaml/exception.js"(exports2, module2) {
     "use strict";
     function YAMLException(reason, mark) {
       Error.call(this);
@@ -369,9 +369,9 @@ var require_exception = __commonJS({
   }
 });
 
-// ../role-ba/node_modules/js-yaml/lib/js-yaml/mark.js
+// ../flagridge-ba/node_modules/js-yaml/lib/js-yaml/mark.js
 var require_mark = __commonJS({
-  "../role-ba/node_modules/js-yaml/lib/js-yaml/mark.js"(exports2, module2) {
+  "../flagridge-ba/node_modules/js-yaml/lib/js-yaml/mark.js"(exports2, module2) {
     "use strict";
     var common = require_common();
     function Mark2(name, buffer, position, line, column) {
@@ -427,9 +427,9 @@ var require_mark = __commonJS({
   }
 });
 
-// ../role-ba/node_modules/js-yaml/lib/js-yaml/type.js
+// ../flagridge-ba/node_modules/js-yaml/lib/js-yaml/type.js
 var require_type = __commonJS({
-  "../role-ba/node_modules/js-yaml/lib/js-yaml/type.js"(exports2, module2) {
+  "../flagridge-ba/node_modules/js-yaml/lib/js-yaml/type.js"(exports2, module2) {
     "use strict";
     var YAMLException = require_exception();
     var TYPE_CONSTRUCTOR_OPTIONS = [
@@ -486,9 +486,9 @@ var require_type = __commonJS({
   }
 });
 
-// ../role-ba/node_modules/js-yaml/lib/js-yaml/schema.js
+// ../flagridge-ba/node_modules/js-yaml/lib/js-yaml/schema.js
 var require_schema = __commonJS({
-  "../role-ba/node_modules/js-yaml/lib/js-yaml/schema.js"(exports2, module2) {
+  "../flagridge-ba/node_modules/js-yaml/lib/js-yaml/schema.js"(exports2, module2) {
     "use strict";
     var common = require_common();
     var YAMLException = require_exception();
@@ -574,9 +574,9 @@ var require_schema = __commonJS({
   }
 });
 
-// ../role-ba/node_modules/js-yaml/lib/js-yaml/type/str.js
+// ../flagridge-ba/node_modules/js-yaml/lib/js-yaml/type/str.js
 var require_str = __commonJS({
-  "../role-ba/node_modules/js-yaml/lib/js-yaml/type/str.js"(exports2, module2) {
+  "../flagridge-ba/node_modules/js-yaml/lib/js-yaml/type/str.js"(exports2, module2) {
     "use strict";
     var Type = require_type();
     module2.exports = new Type("tag:yaml.org,2002:str", {
@@ -588,9 +588,9 @@ var require_str = __commonJS({
   }
 });
 
-// ../role-ba/node_modules/js-yaml/lib/js-yaml/type/seq.js
+// ../flagridge-ba/node_modules/js-yaml/lib/js-yaml/type/seq.js
 var require_seq = __commonJS({
-  "../role-ba/node_modules/js-yaml/lib/js-yaml/type/seq.js"(exports2, module2) {
+  "../flagridge-ba/node_modules/js-yaml/lib/js-yaml/type/seq.js"(exports2, module2) {
     "use strict";
     var Type = require_type();
     module2.exports = new Type("tag:yaml.org,2002:seq", {
@@ -602,9 +602,9 @@ var require_seq = __commonJS({
   }
 });
 
-// ../role-ba/node_modules/js-yaml/lib/js-yaml/type/map.js
+// ../flagridge-ba/node_modules/js-yaml/lib/js-yaml/type/map.js
 var require_map = __commonJS({
-  "../role-ba/node_modules/js-yaml/lib/js-yaml/type/map.js"(exports2, module2) {
+  "../flagridge-ba/node_modules/js-yaml/lib/js-yaml/type/map.js"(exports2, module2) {
     "use strict";
     var Type = require_type();
     module2.exports = new Type("tag:yaml.org,2002:map", {
@@ -616,9 +616,9 @@ var require_map = __commonJS({
   }
 });
 
-// ../role-ba/node_modules/js-yaml/lib/js-yaml/schema/failsafe.js
+// ../flagridge-ba/node_modules/js-yaml/lib/js-yaml/schema/failsafe.js
 var require_failsafe = __commonJS({
-  "../role-ba/node_modules/js-yaml/lib/js-yaml/schema/failsafe.js"(exports2, module2) {
+  "../flagridge-ba/node_modules/js-yaml/lib/js-yaml/schema/failsafe.js"(exports2, module2) {
     "use strict";
     var Schema = require_schema();
     module2.exports = new Schema({
@@ -631,9 +631,9 @@ var require_failsafe = __commonJS({
   }
 });
 
-// ../role-ba/node_modules/js-yaml/lib/js-yaml/type/null.js
+// ../flagridge-ba/node_modules/js-yaml/lib/js-yaml/type/null.js
 var require_null = __commonJS({
-  "../role-ba/node_modules/js-yaml/lib/js-yaml/type/null.js"(exports2, module2) {
+  "../flagridge-ba/node_modules/js-yaml/lib/js-yaml/type/null.js"(exports2, module2) {
     "use strict";
     var Type = require_type();
     function resolveYamlNull(data) {
@@ -671,9 +671,9 @@ var require_null = __commonJS({
   }
 });
 
-// ../role-ba/node_modules/js-yaml/lib/js-yaml/type/bool.js
+// ../flagridge-ba/node_modules/js-yaml/lib/js-yaml/type/bool.js
 var require_bool = __commonJS({
-  "../role-ba/node_modules/js-yaml/lib/js-yaml/type/bool.js"(exports2, module2) {
+  "../flagridge-ba/node_modules/js-yaml/lib/js-yaml/type/bool.js"(exports2, module2) {
     "use strict";
     var Type = require_type();
     function resolveYamlBoolean(data) {
@@ -708,9 +708,9 @@ var require_bool = __commonJS({
   }
 });
 
-// ../role-ba/node_modules/js-yaml/lib/js-yaml/type/int.js
+// ../flagridge-ba/node_modules/js-yaml/lib/js-yaml/type/int.js
 var require_int = __commonJS({
-  "../role-ba/node_modules/js-yaml/lib/js-yaml/type/int.js"(exports2, module2) {
+  "../flagridge-ba/node_modules/js-yaml/lib/js-yaml/type/int.js"(exports2, module2) {
     "use strict";
     var common = require_common();
     var Type = require_type();
@@ -841,9 +841,9 @@ var require_int = __commonJS({
   }
 });
 
-// ../role-ba/node_modules/js-yaml/lib/js-yaml/type/float.js
+// ../flagridge-ba/node_modules/js-yaml/lib/js-yaml/type/float.js
 var require_float = __commonJS({
-  "../role-ba/node_modules/js-yaml/lib/js-yaml/type/float.js"(exports2, module2) {
+  "../flagridge-ba/node_modules/js-yaml/lib/js-yaml/type/float.js"(exports2, module2) {
     "use strict";
     var common = require_common();
     var Type = require_type();
@@ -936,9 +936,9 @@ var require_float = __commonJS({
   }
 });
 
-// ../role-ba/node_modules/js-yaml/lib/js-yaml/schema/json.js
+// ../flagridge-ba/node_modules/js-yaml/lib/js-yaml/schema/json.js
 var require_json = __commonJS({
-  "../role-ba/node_modules/js-yaml/lib/js-yaml/schema/json.js"(exports2, module2) {
+  "../flagridge-ba/node_modules/js-yaml/lib/js-yaml/schema/json.js"(exports2, module2) {
     "use strict";
     var Schema = require_schema();
     module2.exports = new Schema({
@@ -955,9 +955,9 @@ var require_json = __commonJS({
   }
 });
 
-// ../role-ba/node_modules/js-yaml/lib/js-yaml/schema/core.js
+// ../flagridge-ba/node_modules/js-yaml/lib/js-yaml/schema/core.js
 var require_core = __commonJS({
-  "../role-ba/node_modules/js-yaml/lib/js-yaml/schema/core.js"(exports2, module2) {
+  "../flagridge-ba/node_modules/js-yaml/lib/js-yaml/schema/core.js"(exports2, module2) {
     "use strict";
     var Schema = require_schema();
     module2.exports = new Schema({
@@ -968,9 +968,9 @@ var require_core = __commonJS({
   }
 });
 
-// ../role-ba/node_modules/js-yaml/lib/js-yaml/type/timestamp.js
+// ../flagridge-ba/node_modules/js-yaml/lib/js-yaml/type/timestamp.js
 var require_timestamp = __commonJS({
-  "../role-ba/node_modules/js-yaml/lib/js-yaml/type/timestamp.js"(exports2, module2) {
+  "../flagridge-ba/node_modules/js-yaml/lib/js-yaml/type/timestamp.js"(exports2, module2) {
     "use strict";
     var Type = require_type();
     var YAML_DATE_REGEXP = new RegExp(
@@ -1029,9 +1029,9 @@ var require_timestamp = __commonJS({
   }
 });
 
-// ../role-ba/node_modules/js-yaml/lib/js-yaml/type/merge.js
+// ../flagridge-ba/node_modules/js-yaml/lib/js-yaml/type/merge.js
 var require_merge = __commonJS({
-  "../role-ba/node_modules/js-yaml/lib/js-yaml/type/merge.js"(exports2, module2) {
+  "../flagridge-ba/node_modules/js-yaml/lib/js-yaml/type/merge.js"(exports2, module2) {
     "use strict";
     var Type = require_type();
     function resolveYamlMerge(data) {
@@ -1044,9 +1044,9 @@ var require_merge = __commonJS({
   }
 });
 
-// ../role-ba/node_modules/js-yaml/lib/js-yaml/type/binary.js
+// ../flagridge-ba/node_modules/js-yaml/lib/js-yaml/type/binary.js
 var require_binary = __commonJS({
-  "../role-ba/node_modules/js-yaml/lib/js-yaml/type/binary.js"(exports2, module2) {
+  "../flagridge-ba/node_modules/js-yaml/lib/js-yaml/type/binary.js"(exports2, module2) {
     "use strict";
     var NodeBuffer;
     try {
@@ -1137,9 +1137,9 @@ var require_binary = __commonJS({
   }
 });
 
-// ../role-ba/node_modules/js-yaml/lib/js-yaml/type/omap.js
+// ../flagridge-ba/node_modules/js-yaml/lib/js-yaml/type/omap.js
 var require_omap = __commonJS({
-  "../role-ba/node_modules/js-yaml/lib/js-yaml/type/omap.js"(exports2, module2) {
+  "../flagridge-ba/node_modules/js-yaml/lib/js-yaml/type/omap.js"(exports2, module2) {
     "use strict";
     var Type = require_type();
     var _hasOwnProperty = Object.prototype.hasOwnProperty;
@@ -1174,9 +1174,9 @@ var require_omap = __commonJS({
   }
 });
 
-// ../role-ba/node_modules/js-yaml/lib/js-yaml/type/pairs.js
+// ../flagridge-ba/node_modules/js-yaml/lib/js-yaml/type/pairs.js
 var require_pairs = __commonJS({
-  "../role-ba/node_modules/js-yaml/lib/js-yaml/type/pairs.js"(exports2, module2) {
+  "../flagridge-ba/node_modules/js-yaml/lib/js-yaml/type/pairs.js"(exports2, module2) {
     "use strict";
     var Type = require_type();
     var _toString = Object.prototype.toString;
@@ -1212,9 +1212,9 @@ var require_pairs = __commonJS({
   }
 });
 
-// ../role-ba/node_modules/js-yaml/lib/js-yaml/type/set.js
+// ../flagridge-ba/node_modules/js-yaml/lib/js-yaml/type/set.js
 var require_set = __commonJS({
-  "../role-ba/node_modules/js-yaml/lib/js-yaml/type/set.js"(exports2, module2) {
+  "../flagridge-ba/node_modules/js-yaml/lib/js-yaml/type/set.js"(exports2, module2) {
     "use strict";
     var Type = require_type();
     var _hasOwnProperty = Object.prototype.hasOwnProperty;
@@ -1239,9 +1239,9 @@ var require_set = __commonJS({
   }
 });
 
-// ../role-ba/node_modules/js-yaml/lib/js-yaml/schema/default_safe.js
+// ../flagridge-ba/node_modules/js-yaml/lib/js-yaml/schema/default_safe.js
 var require_default_safe = __commonJS({
-  "../role-ba/node_modules/js-yaml/lib/js-yaml/schema/default_safe.js"(exports2, module2) {
+  "../flagridge-ba/node_modules/js-yaml/lib/js-yaml/schema/default_safe.js"(exports2, module2) {
     "use strict";
     var Schema = require_schema();
     module2.exports = new Schema({
@@ -1262,9 +1262,9 @@ var require_default_safe = __commonJS({
   }
 });
 
-// ../role-ba/node_modules/js-yaml/lib/js-yaml/type/js/undefined.js
+// ../flagridge-ba/node_modules/js-yaml/lib/js-yaml/type/js/undefined.js
 var require_undefined = __commonJS({
-  "../role-ba/node_modules/js-yaml/lib/js-yaml/type/js/undefined.js"(exports2, module2) {
+  "../flagridge-ba/node_modules/js-yaml/lib/js-yaml/type/js/undefined.js"(exports2, module2) {
     "use strict";
     var Type = require_type();
     function resolveJavascriptUndefined() {
@@ -1289,9 +1289,9 @@ var require_undefined = __commonJS({
   }
 });
 
-// ../role-ba/node_modules/js-yaml/lib/js-yaml/type/js/regexp.js
+// ../flagridge-ba/node_modules/js-yaml/lib/js-yaml/type/js/regexp.js
 var require_regexp = __commonJS({
-  "../role-ba/node_modules/js-yaml/lib/js-yaml/type/js/regexp.js"(exports2, module2) {
+  "../flagridge-ba/node_modules/js-yaml/lib/js-yaml/type/js/regexp.js"(exports2, module2) {
     "use strict";
     var Type = require_type();
     function resolveJavascriptRegExp(data) {
@@ -1333,9 +1333,9 @@ var require_regexp = __commonJS({
   }
 });
 
-// ../role-ba/node_modules/js-yaml/lib/js-yaml/type/js/function.js
+// ../flagridge-ba/node_modules/js-yaml/lib/js-yaml/type/js/function.js
 var require_function = __commonJS({
-  "../role-ba/node_modules/js-yaml/lib/js-yaml/type/js/function.js"(exports2, module2) {
+  "../flagridge-ba/node_modules/js-yaml/lib/js-yaml/type/js/function.js"(exports2, module2) {
     "use strict";
     var esprima;
     try {
@@ -1388,9 +1388,9 @@ var require_function = __commonJS({
   }
 });
 
-// ../role-ba/node_modules/js-yaml/lib/js-yaml/schema/default_full.js
+// ../flagridge-ba/node_modules/js-yaml/lib/js-yaml/schema/default_full.js
 var require_default_full = __commonJS({
-  "../role-ba/node_modules/js-yaml/lib/js-yaml/schema/default_full.js"(exports2, module2) {
+  "../flagridge-ba/node_modules/js-yaml/lib/js-yaml/schema/default_full.js"(exports2, module2) {
     "use strict";
     var Schema = require_schema();
     module2.exports = Schema.DEFAULT = new Schema({
@@ -1406,9 +1406,9 @@ var require_default_full = __commonJS({
   }
 });
 
-// ../role-ba/node_modules/js-yaml/lib/js-yaml/loader.js
+// ../flagridge-ba/node_modules/js-yaml/lib/js-yaml/loader.js
 var require_loader = __commonJS({
-  "../role-ba/node_modules/js-yaml/lib/js-yaml/loader.js"(exports2, module2) {
+  "../flagridge-ba/node_modules/js-yaml/lib/js-yaml/loader.js"(exports2, module2) {
     "use strict";
     var common = require_common();
     var YAMLException = require_exception();
@@ -2538,9 +2538,9 @@ var require_loader = __commonJS({
   }
 });
 
-// ../role-ba/node_modules/js-yaml/lib/js-yaml/dumper.js
+// ../flagridge-ba/node_modules/js-yaml/lib/js-yaml/dumper.js
 var require_dumper = __commonJS({
-  "../role-ba/node_modules/js-yaml/lib/js-yaml/dumper.js"(exports2, module2) {
+  "../flagridge-ba/node_modules/js-yaml/lib/js-yaml/dumper.js"(exports2, module2) {
     "use strict";
     var common = require_common();
     var YAMLException = require_exception();
@@ -3086,9 +3086,9 @@ var require_dumper = __commonJS({
   }
 });
 
-// ../role-ba/node_modules/js-yaml/lib/js-yaml.js
+// ../flagridge-ba/node_modules/js-yaml/lib/js-yaml.js
 var require_js_yaml = __commonJS({
-  "../role-ba/node_modules/js-yaml/lib/js-yaml.js"(exports2, module2) {
+  "../flagridge-ba/node_modules/js-yaml/lib/js-yaml.js"(exports2, module2) {
     "use strict";
     var loader = require_loader();
     var dumper = require_dumper();
@@ -3121,18 +3121,18 @@ var require_js_yaml = __commonJS({
   }
 });
 
-// ../role-ba/node_modules/js-yaml/index.js
+// ../flagridge-ba/node_modules/js-yaml/index.js
 var require_js_yaml2 = __commonJS({
-  "../role-ba/node_modules/js-yaml/index.js"(exports2, module2) {
+  "../flagridge-ba/node_modules/js-yaml/index.js"(exports2, module2) {
     "use strict";
     var yaml2 = require_js_yaml();
     module2.exports = yaml2;
   }
 });
 
-// ../role-ba/node_modules/gray-matter/lib/engines.js
+// ../flagridge-ba/node_modules/gray-matter/lib/engines.js
 var require_engines = __commonJS({
-  "../role-ba/node_modules/gray-matter/lib/engines.js"(exports, module) {
+  "../flagridge-ba/node_modules/gray-matter/lib/engines.js"(exports, module) {
     "use strict";
     var yaml = require_js_yaml2();
     var engines = exports = module.exports;
@@ -3168,9 +3168,9 @@ var require_engines = __commonJS({
   }
 });
 
-// ../role-ba/node_modules/strip-bom-string/index.js
+// ../flagridge-ba/node_modules/strip-bom-string/index.js
 var require_strip_bom_string = __commonJS({
-  "../role-ba/node_modules/strip-bom-string/index.js"(exports2, module2) {
+  "../flagridge-ba/node_modules/strip-bom-string/index.js"(exports2, module2) {
     "use strict";
     module2.exports = function(str2) {
       if (typeof str2 === "string" && str2.charAt(0) === "\uFEFF") {
@@ -3181,9 +3181,9 @@ var require_strip_bom_string = __commonJS({
   }
 });
 
-// ../role-ba/node_modules/gray-matter/lib/utils.js
+// ../flagridge-ba/node_modules/gray-matter/lib/utils.js
 var require_utils = __commonJS({
-  "../role-ba/node_modules/gray-matter/lib/utils.js"(exports2) {
+  "../flagridge-ba/node_modules/gray-matter/lib/utils.js"(exports2) {
     "use strict";
     var stripBom = require_strip_bom_string();
     var typeOf = require_kind_of();
@@ -3221,9 +3221,9 @@ var require_utils = __commonJS({
   }
 });
 
-// ../role-ba/node_modules/gray-matter/lib/defaults.js
+// ../flagridge-ba/node_modules/gray-matter/lib/defaults.js
 var require_defaults = __commonJS({
-  "../role-ba/node_modules/gray-matter/lib/defaults.js"(exports2, module2) {
+  "../flagridge-ba/node_modules/gray-matter/lib/defaults.js"(exports2, module2) {
     "use strict";
     var engines2 = require_engines();
     var utils = require_utils();
@@ -3240,9 +3240,9 @@ var require_defaults = __commonJS({
   }
 });
 
-// ../role-ba/node_modules/gray-matter/lib/engine.js
+// ../flagridge-ba/node_modules/gray-matter/lib/engine.js
 var require_engine = __commonJS({
-  "../role-ba/node_modules/gray-matter/lib/engine.js"(exports2, module2) {
+  "../flagridge-ba/node_modules/gray-matter/lib/engine.js"(exports2, module2) {
     "use strict";
     module2.exports = function(name, options2) {
       let engine = options2.engines[name] || options2.engines[aliase(name)];
@@ -3274,9 +3274,9 @@ var require_engine = __commonJS({
   }
 });
 
-// ../role-ba/node_modules/gray-matter/lib/stringify.js
+// ../flagridge-ba/node_modules/gray-matter/lib/stringify.js
 var require_stringify = __commonJS({
-  "../role-ba/node_modules/gray-matter/lib/stringify.js"(exports2, module2) {
+  "../flagridge-ba/node_modules/gray-matter/lib/stringify.js"(exports2, module2) {
     "use strict";
     var typeOf = require_kind_of();
     var getEngine = require_engine();
@@ -3327,9 +3327,9 @@ var require_stringify = __commonJS({
   }
 });
 
-// ../role-ba/node_modules/gray-matter/lib/excerpt.js
+// ../flagridge-ba/node_modules/gray-matter/lib/excerpt.js
 var require_excerpt = __commonJS({
-  "../role-ba/node_modules/gray-matter/lib/excerpt.js"(exports2, module2) {
+  "../flagridge-ba/node_modules/gray-matter/lib/excerpt.js"(exports2, module2) {
     "use strict";
     var defaults = require_defaults();
     module2.exports = function(file, options2) {
@@ -3354,9 +3354,9 @@ var require_excerpt = __commonJS({
   }
 });
 
-// ../role-ba/node_modules/gray-matter/lib/to-file.js
+// ../flagridge-ba/node_modules/gray-matter/lib/to-file.js
 var require_to_file = __commonJS({
-  "../role-ba/node_modules/gray-matter/lib/to-file.js"(exports2, module2) {
+  "../flagridge-ba/node_modules/gray-matter/lib/to-file.js"(exports2, module2) {
     "use strict";
     var typeOf = require_kind_of();
     var stringify = require_stringify();
@@ -3388,9 +3388,9 @@ var require_to_file = __commonJS({
   }
 });
 
-// ../role-ba/node_modules/gray-matter/lib/parse.js
+// ../flagridge-ba/node_modules/gray-matter/lib/parse.js
 var require_parse = __commonJS({
-  "../role-ba/node_modules/gray-matter/lib/parse.js"(exports2, module2) {
+  "../flagridge-ba/node_modules/gray-matter/lib/parse.js"(exports2, module2) {
     "use strict";
     var getEngine = require_engine();
     var defaults = require_defaults();
@@ -3405,9 +3405,9 @@ var require_parse = __commonJS({
   }
 });
 
-// ../role-ba/node_modules/gray-matter/index.js
+// ../flagridge-ba/node_modules/gray-matter/index.js
 var require_gray_matter = __commonJS({
-  "../role-ba/node_modules/gray-matter/index.js"(exports2, module2) {
+  "../flagridge-ba/node_modules/gray-matter/index.js"(exports2, module2) {
     "use strict";
     var fs = require("fs");
     var sections = require_section_matter();
@@ -3521,9 +3521,9 @@ var require_gray_matter = __commonJS({
   }
 });
 
-// ../role-ba/node_modules/yaml/dist/nodes/identity.js
+// ../flagridge-ba/node_modules/yaml/dist/nodes/identity.js
 var require_identity = __commonJS({
-  "../role-ba/node_modules/yaml/dist/nodes/identity.js"(exports2) {
+  "../flagridge-ba/node_modules/yaml/dist/nodes/identity.js"(exports2) {
     "use strict";
     var ALIAS = Symbol.for("yaml.alias");
     var DOC = Symbol.for("yaml.document");
@@ -3578,9 +3578,9 @@ var require_identity = __commonJS({
   }
 });
 
-// ../role-ba/node_modules/yaml/dist/visit.js
+// ../flagridge-ba/node_modules/yaml/dist/visit.js
 var require_visit = __commonJS({
-  "../role-ba/node_modules/yaml/dist/visit.js"(exports2) {
+  "../flagridge-ba/node_modules/yaml/dist/visit.js"(exports2) {
     "use strict";
     var identity = require_identity();
     var BREAK = Symbol("break visit");
@@ -3736,9 +3736,9 @@ var require_visit = __commonJS({
   }
 });
 
-// ../role-ba/node_modules/yaml/dist/doc/directives.js
+// ../flagridge-ba/node_modules/yaml/dist/doc/directives.js
 var require_directives = __commonJS({
-  "../role-ba/node_modules/yaml/dist/doc/directives.js"(exports2) {
+  "../flagridge-ba/node_modules/yaml/dist/doc/directives.js"(exports2) {
     "use strict";
     var identity = require_identity();
     var visit = require_visit();
@@ -3907,9 +3907,9 @@ var require_directives = __commonJS({
   }
 });
 
-// ../role-ba/node_modules/yaml/dist/doc/anchors.js
+// ../flagridge-ba/node_modules/yaml/dist/doc/anchors.js
 var require_anchors = __commonJS({
-  "../role-ba/node_modules/yaml/dist/doc/anchors.js"(exports2) {
+  "../flagridge-ba/node_modules/yaml/dist/doc/anchors.js"(exports2) {
     "use strict";
     var identity = require_identity();
     var visit = require_visit();
@@ -3977,9 +3977,9 @@ var require_anchors = __commonJS({
   }
 });
 
-// ../role-ba/node_modules/yaml/dist/doc/applyReviver.js
+// ../flagridge-ba/node_modules/yaml/dist/doc/applyReviver.js
 var require_applyReviver = __commonJS({
-  "../role-ba/node_modules/yaml/dist/doc/applyReviver.js"(exports2) {
+  "../flagridge-ba/node_modules/yaml/dist/doc/applyReviver.js"(exports2) {
     "use strict";
     function applyReviver(reviver, obj, key, val) {
       if (val && typeof val === "object") {
@@ -4027,9 +4027,9 @@ var require_applyReviver = __commonJS({
   }
 });
 
-// ../role-ba/node_modules/yaml/dist/nodes/toJS.js
+// ../flagridge-ba/node_modules/yaml/dist/nodes/toJS.js
 var require_toJS = __commonJS({
-  "../role-ba/node_modules/yaml/dist/nodes/toJS.js"(exports2) {
+  "../flagridge-ba/node_modules/yaml/dist/nodes/toJS.js"(exports2) {
     "use strict";
     var identity = require_identity();
     function toJS(value, arg, ctx) {
@@ -4057,9 +4057,9 @@ var require_toJS = __commonJS({
   }
 });
 
-// ../role-ba/node_modules/yaml/dist/nodes/Node.js
+// ../flagridge-ba/node_modules/yaml/dist/nodes/Node.js
 var require_Node = __commonJS({
-  "../role-ba/node_modules/yaml/dist/nodes/Node.js"(exports2) {
+  "../flagridge-ba/node_modules/yaml/dist/nodes/Node.js"(exports2) {
     "use strict";
     var applyReviver = require_applyReviver();
     var identity = require_identity();
@@ -4098,9 +4098,9 @@ var require_Node = __commonJS({
   }
 });
 
-// ../role-ba/node_modules/yaml/dist/nodes/Alias.js
+// ../flagridge-ba/node_modules/yaml/dist/nodes/Alias.js
 var require_Alias = __commonJS({
-  "../role-ba/node_modules/yaml/dist/nodes/Alias.js"(exports2) {
+  "../flagridge-ba/node_modules/yaml/dist/nodes/Alias.js"(exports2) {
     "use strict";
     var anchors = require_anchors();
     var visit = require_visit();
@@ -4216,9 +4216,9 @@ var require_Alias = __commonJS({
   }
 });
 
-// ../role-ba/node_modules/yaml/dist/nodes/Scalar.js
+// ../flagridge-ba/node_modules/yaml/dist/nodes/Scalar.js
 var require_Scalar = __commonJS({
-  "../role-ba/node_modules/yaml/dist/nodes/Scalar.js"(exports2) {
+  "../flagridge-ba/node_modules/yaml/dist/nodes/Scalar.js"(exports2) {
     "use strict";
     var identity = require_identity();
     var Node = require_Node();
@@ -4246,9 +4246,9 @@ var require_Scalar = __commonJS({
   }
 });
 
-// ../role-ba/node_modules/yaml/dist/doc/createNode.js
+// ../flagridge-ba/node_modules/yaml/dist/doc/createNode.js
 var require_createNode = __commonJS({
-  "../role-ba/node_modules/yaml/dist/doc/createNode.js"(exports2) {
+  "../flagridge-ba/node_modules/yaml/dist/doc/createNode.js"(exports2) {
     "use strict";
     var Alias = require_Alias();
     var identity = require_identity();
@@ -4321,9 +4321,9 @@ var require_createNode = __commonJS({
   }
 });
 
-// ../role-ba/node_modules/yaml/dist/nodes/Collection.js
+// ../flagridge-ba/node_modules/yaml/dist/nodes/Collection.js
 var require_Collection = __commonJS({
-  "../role-ba/node_modules/yaml/dist/nodes/Collection.js"(exports2) {
+  "../flagridge-ba/node_modules/yaml/dist/nodes/Collection.js"(exports2) {
     "use strict";
     var createNode = require_createNode();
     var identity = require_identity();
@@ -4464,9 +4464,9 @@ var require_Collection = __commonJS({
   }
 });
 
-// ../role-ba/node_modules/yaml/dist/stringify/stringifyComment.js
+// ../flagridge-ba/node_modules/yaml/dist/stringify/stringifyComment.js
 var require_stringifyComment = __commonJS({
-  "../role-ba/node_modules/yaml/dist/stringify/stringifyComment.js"(exports2) {
+  "../flagridge-ba/node_modules/yaml/dist/stringify/stringifyComment.js"(exports2) {
     "use strict";
     var stringifyComment = (str2) => str2.replace(/^(?!$)(?: $)?/gm, "#");
     function indentComment(comment, indent) {
@@ -4481,9 +4481,9 @@ var require_stringifyComment = __commonJS({
   }
 });
 
-// ../role-ba/node_modules/yaml/dist/stringify/foldFlowLines.js
+// ../flagridge-ba/node_modules/yaml/dist/stringify/foldFlowLines.js
 var require_foldFlowLines = __commonJS({
-  "../role-ba/node_modules/yaml/dist/stringify/foldFlowLines.js"(exports2) {
+  "../flagridge-ba/node_modules/yaml/dist/stringify/foldFlowLines.js"(exports2) {
     "use strict";
     var FOLD_FLOW = "flow";
     var FOLD_BLOCK = "block";
@@ -4617,9 +4617,9 @@ ${indent}${text.slice(fold + 1, end2)}`;
   }
 });
 
-// ../role-ba/node_modules/yaml/dist/stringify/stringifyString.js
+// ../flagridge-ba/node_modules/yaml/dist/stringify/stringifyString.js
 var require_stringifyString = __commonJS({
-  "../role-ba/node_modules/yaml/dist/stringify/stringifyString.js"(exports2) {
+  "../flagridge-ba/node_modules/yaml/dist/stringify/stringifyString.js"(exports2) {
     "use strict";
     var Scalar = require_Scalar();
     var foldFlowLines = require_foldFlowLines();
@@ -4900,9 +4900,9 @@ ${indent}`);
   }
 });
 
-// ../role-ba/node_modules/yaml/dist/stringify/stringify.js
+// ../flagridge-ba/node_modules/yaml/dist/stringify/stringify.js
 var require_stringify2 = __commonJS({
-  "../role-ba/node_modules/yaml/dist/stringify/stringify.js"(exports2) {
+  "../flagridge-ba/node_modules/yaml/dist/stringify/stringify.js"(exports2) {
     "use strict";
     var anchors = require_anchors();
     var identity = require_identity();
@@ -5024,9 +5024,9 @@ ${ctx.indent}${str2}`;
   }
 });
 
-// ../role-ba/node_modules/yaml/dist/stringify/stringifyPair.js
+// ../flagridge-ba/node_modules/yaml/dist/stringify/stringifyPair.js
 var require_stringifyPair = __commonJS({
-  "../role-ba/node_modules/yaml/dist/stringify/stringifyPair.js"(exports2) {
+  "../flagridge-ba/node_modules/yaml/dist/stringify/stringifyPair.js"(exports2) {
     "use strict";
     var identity = require_identity();
     var Scalar = require_Scalar();
@@ -5157,9 +5157,9 @@ ${ctx.indent}`;
   }
 });
 
-// ../role-ba/node_modules/yaml/dist/log.js
+// ../flagridge-ba/node_modules/yaml/dist/log.js
 var require_log = __commonJS({
-  "../role-ba/node_modules/yaml/dist/log.js"(exports2) {
+  "../flagridge-ba/node_modules/yaml/dist/log.js"(exports2) {
     "use strict";
     var node_process = require("process");
     function debug(logLevel, ...messages) {
@@ -5179,9 +5179,9 @@ var require_log = __commonJS({
   }
 });
 
-// ../role-ba/node_modules/yaml/dist/schema/yaml-1.1/merge.js
+// ../flagridge-ba/node_modules/yaml/dist/schema/yaml-1.1/merge.js
 var require_merge2 = __commonJS({
-  "../role-ba/node_modules/yaml/dist/schema/yaml-1.1/merge.js"(exports2) {
+  "../flagridge-ba/node_modules/yaml/dist/schema/yaml-1.1/merge.js"(exports2) {
     "use strict";
     var identity = require_identity();
     var Scalar = require_Scalar();
@@ -5239,9 +5239,9 @@ var require_merge2 = __commonJS({
   }
 });
 
-// ../role-ba/node_modules/yaml/dist/nodes/addPairToJSMap.js
+// ../flagridge-ba/node_modules/yaml/dist/nodes/addPairToJSMap.js
 var require_addPairToJSMap = __commonJS({
-  "../role-ba/node_modules/yaml/dist/nodes/addPairToJSMap.js"(exports2) {
+  "../flagridge-ba/node_modules/yaml/dist/nodes/addPairToJSMap.js"(exports2) {
     "use strict";
     var log = require_log();
     var merge = require_merge2();
@@ -5303,9 +5303,9 @@ var require_addPairToJSMap = __commonJS({
   }
 });
 
-// ../role-ba/node_modules/yaml/dist/nodes/Pair.js
+// ../flagridge-ba/node_modules/yaml/dist/nodes/Pair.js
 var require_Pair = __commonJS({
-  "../role-ba/node_modules/yaml/dist/nodes/Pair.js"(exports2) {
+  "../flagridge-ba/node_modules/yaml/dist/nodes/Pair.js"(exports2) {
     "use strict";
     var createNode = require_createNode();
     var stringifyPair = require_stringifyPair();
@@ -5343,9 +5343,9 @@ var require_Pair = __commonJS({
   }
 });
 
-// ../role-ba/node_modules/yaml/dist/stringify/stringifyCollection.js
+// ../flagridge-ba/node_modules/yaml/dist/stringify/stringifyCollection.js
 var require_stringifyCollection = __commonJS({
-  "../role-ba/node_modules/yaml/dist/stringify/stringifyCollection.js"(exports2) {
+  "../flagridge-ba/node_modules/yaml/dist/stringify/stringifyCollection.js"(exports2) {
     "use strict";
     var identity = require_identity();
     var stringify = require_stringify2();
@@ -5494,9 +5494,9 @@ ${indent}${end}`;
   }
 });
 
-// ../role-ba/node_modules/yaml/dist/nodes/YAMLMap.js
+// ../flagridge-ba/node_modules/yaml/dist/nodes/YAMLMap.js
 var require_YAMLMap = __commonJS({
-  "../role-ba/node_modules/yaml/dist/nodes/YAMLMap.js"(exports2) {
+  "../flagridge-ba/node_modules/yaml/dist/nodes/YAMLMap.js"(exports2) {
     "use strict";
     var stringifyCollection = require_stringifyCollection();
     var addPairToJSMap = require_addPairToJSMap();
@@ -5638,9 +5638,9 @@ var require_YAMLMap = __commonJS({
   }
 });
 
-// ../role-ba/node_modules/yaml/dist/schema/common/map.js
+// ../flagridge-ba/node_modules/yaml/dist/schema/common/map.js
 var require_map2 = __commonJS({
-  "../role-ba/node_modules/yaml/dist/schema/common/map.js"(exports2) {
+  "../flagridge-ba/node_modules/yaml/dist/schema/common/map.js"(exports2) {
     "use strict";
     var identity = require_identity();
     var YAMLMap = require_YAMLMap();
@@ -5660,9 +5660,9 @@ var require_map2 = __commonJS({
   }
 });
 
-// ../role-ba/node_modules/yaml/dist/nodes/YAMLSeq.js
+// ../flagridge-ba/node_modules/yaml/dist/nodes/YAMLSeq.js
 var require_YAMLSeq = __commonJS({
-  "../role-ba/node_modules/yaml/dist/nodes/YAMLSeq.js"(exports2) {
+  "../flagridge-ba/node_modules/yaml/dist/nodes/YAMLSeq.js"(exports2) {
     "use strict";
     var createNode = require_createNode();
     var stringifyCollection = require_stringifyCollection();
@@ -5776,9 +5776,9 @@ var require_YAMLSeq = __commonJS({
   }
 });
 
-// ../role-ba/node_modules/yaml/dist/schema/common/seq.js
+// ../flagridge-ba/node_modules/yaml/dist/schema/common/seq.js
 var require_seq2 = __commonJS({
-  "../role-ba/node_modules/yaml/dist/schema/common/seq.js"(exports2) {
+  "../flagridge-ba/node_modules/yaml/dist/schema/common/seq.js"(exports2) {
     "use strict";
     var identity = require_identity();
     var YAMLSeq = require_YAMLSeq();
@@ -5798,9 +5798,9 @@ var require_seq2 = __commonJS({
   }
 });
 
-// ../role-ba/node_modules/yaml/dist/schema/common/string.js
+// ../flagridge-ba/node_modules/yaml/dist/schema/common/string.js
 var require_string = __commonJS({
-  "../role-ba/node_modules/yaml/dist/schema/common/string.js"(exports2) {
+  "../flagridge-ba/node_modules/yaml/dist/schema/common/string.js"(exports2) {
     "use strict";
     var stringifyString = require_stringifyString();
     var string = {
@@ -5817,9 +5817,9 @@ var require_string = __commonJS({
   }
 });
 
-// ../role-ba/node_modules/yaml/dist/schema/common/null.js
+// ../flagridge-ba/node_modules/yaml/dist/schema/common/null.js
 var require_null2 = __commonJS({
-  "../role-ba/node_modules/yaml/dist/schema/common/null.js"(exports2) {
+  "../flagridge-ba/node_modules/yaml/dist/schema/common/null.js"(exports2) {
     "use strict";
     var Scalar = require_Scalar();
     var nullTag = {
@@ -5835,9 +5835,9 @@ var require_null2 = __commonJS({
   }
 });
 
-// ../role-ba/node_modules/yaml/dist/schema/core/bool.js
+// ../flagridge-ba/node_modules/yaml/dist/schema/core/bool.js
 var require_bool2 = __commonJS({
-  "../role-ba/node_modules/yaml/dist/schema/core/bool.js"(exports2) {
+  "../flagridge-ba/node_modules/yaml/dist/schema/core/bool.js"(exports2) {
     "use strict";
     var Scalar = require_Scalar();
     var boolTag = {
@@ -5859,9 +5859,9 @@ var require_bool2 = __commonJS({
   }
 });
 
-// ../role-ba/node_modules/yaml/dist/stringify/stringifyNumber.js
+// ../flagridge-ba/node_modules/yaml/dist/stringify/stringifyNumber.js
 var require_stringifyNumber = __commonJS({
-  "../role-ba/node_modules/yaml/dist/stringify/stringifyNumber.js"(exports2) {
+  "../flagridge-ba/node_modules/yaml/dist/stringify/stringifyNumber.js"(exports2) {
     "use strict";
     function stringifyNumber({ format, minFractionDigits, tag, value }) {
       if (typeof value === "bigint")
@@ -5886,9 +5886,9 @@ var require_stringifyNumber = __commonJS({
   }
 });
 
-// ../role-ba/node_modules/yaml/dist/schema/core/float.js
+// ../flagridge-ba/node_modules/yaml/dist/schema/core/float.js
 var require_float2 = __commonJS({
-  "../role-ba/node_modules/yaml/dist/schema/core/float.js"(exports2) {
+  "../flagridge-ba/node_modules/yaml/dist/schema/core/float.js"(exports2) {
     "use strict";
     var Scalar = require_Scalar();
     var stringifyNumber = require_stringifyNumber();
@@ -5932,9 +5932,9 @@ var require_float2 = __commonJS({
   }
 });
 
-// ../role-ba/node_modules/yaml/dist/schema/core/int.js
+// ../flagridge-ba/node_modules/yaml/dist/schema/core/int.js
 var require_int2 = __commonJS({
-  "../role-ba/node_modules/yaml/dist/schema/core/int.js"(exports2) {
+  "../flagridge-ba/node_modules/yaml/dist/schema/core/int.js"(exports2) {
     "use strict";
     var stringifyNumber = require_stringifyNumber();
     var intIdentify = (value) => typeof value === "bigint" || Number.isInteger(value);
@@ -5977,9 +5977,9 @@ var require_int2 = __commonJS({
   }
 });
 
-// ../role-ba/node_modules/yaml/dist/schema/core/schema.js
+// ../flagridge-ba/node_modules/yaml/dist/schema/core/schema.js
 var require_schema2 = __commonJS({
-  "../role-ba/node_modules/yaml/dist/schema/core/schema.js"(exports2) {
+  "../flagridge-ba/node_modules/yaml/dist/schema/core/schema.js"(exports2) {
     "use strict";
     var map = require_map2();
     var _null = require_null2();
@@ -6005,9 +6005,9 @@ var require_schema2 = __commonJS({
   }
 });
 
-// ../role-ba/node_modules/yaml/dist/schema/json/schema.js
+// ../flagridge-ba/node_modules/yaml/dist/schema/json/schema.js
 var require_schema3 = __commonJS({
-  "../role-ba/node_modules/yaml/dist/schema/json/schema.js"(exports2) {
+  "../flagridge-ba/node_modules/yaml/dist/schema/json/schema.js"(exports2) {
     "use strict";
     var Scalar = require_Scalar();
     var map = require_map2();
@@ -6072,9 +6072,9 @@ var require_schema3 = __commonJS({
   }
 });
 
-// ../role-ba/node_modules/yaml/dist/schema/yaml-1.1/binary.js
+// ../flagridge-ba/node_modules/yaml/dist/schema/yaml-1.1/binary.js
 var require_binary2 = __commonJS({
-  "../role-ba/node_modules/yaml/dist/schema/yaml-1.1/binary.js"(exports2) {
+  "../flagridge-ba/node_modules/yaml/dist/schema/yaml-1.1/binary.js"(exports2) {
     "use strict";
     var node_buffer = require("buffer");
     var Scalar = require_Scalar();
@@ -6138,9 +6138,9 @@ var require_binary2 = __commonJS({
   }
 });
 
-// ../role-ba/node_modules/yaml/dist/schema/yaml-1.1/pairs.js
+// ../flagridge-ba/node_modules/yaml/dist/schema/yaml-1.1/pairs.js
 var require_pairs2 = __commonJS({
-  "../role-ba/node_modules/yaml/dist/schema/yaml-1.1/pairs.js"(exports2) {
+  "../flagridge-ba/node_modules/yaml/dist/schema/yaml-1.1/pairs.js"(exports2) {
     "use strict";
     var identity = require_identity();
     var Pair = require_Pair();
@@ -6216,9 +6216,9 @@ ${cn.comment}` : item.comment;
   }
 });
 
-// ../role-ba/node_modules/yaml/dist/schema/yaml-1.1/omap.js
+// ../flagridge-ba/node_modules/yaml/dist/schema/yaml-1.1/omap.js
 var require_omap2 = __commonJS({
-  "../role-ba/node_modules/yaml/dist/schema/yaml-1.1/omap.js"(exports2) {
+  "../flagridge-ba/node_modules/yaml/dist/schema/yaml-1.1/omap.js"(exports2) {
     "use strict";
     var identity = require_identity();
     var toJS = require_toJS();
@@ -6294,9 +6294,9 @@ var require_omap2 = __commonJS({
   }
 });
 
-// ../role-ba/node_modules/yaml/dist/schema/yaml-1.1/bool.js
+// ../flagridge-ba/node_modules/yaml/dist/schema/yaml-1.1/bool.js
 var require_bool3 = __commonJS({
-  "../role-ba/node_modules/yaml/dist/schema/yaml-1.1/bool.js"(exports2) {
+  "../flagridge-ba/node_modules/yaml/dist/schema/yaml-1.1/bool.js"(exports2) {
     "use strict";
     var Scalar = require_Scalar();
     function boolStringify({ value, source }, ctx) {
@@ -6326,9 +6326,9 @@ var require_bool3 = __commonJS({
   }
 });
 
-// ../role-ba/node_modules/yaml/dist/schema/yaml-1.1/float.js
+// ../flagridge-ba/node_modules/yaml/dist/schema/yaml-1.1/float.js
 var require_float3 = __commonJS({
-  "../role-ba/node_modules/yaml/dist/schema/yaml-1.1/float.js"(exports2) {
+  "../flagridge-ba/node_modules/yaml/dist/schema/yaml-1.1/float.js"(exports2) {
     "use strict";
     var Scalar = require_Scalar();
     var stringifyNumber = require_stringifyNumber();
@@ -6375,9 +6375,9 @@ var require_float3 = __commonJS({
   }
 });
 
-// ../role-ba/node_modules/yaml/dist/schema/yaml-1.1/int.js
+// ../flagridge-ba/node_modules/yaml/dist/schema/yaml-1.1/int.js
 var require_int3 = __commonJS({
-  "../role-ba/node_modules/yaml/dist/schema/yaml-1.1/int.js"(exports2) {
+  "../flagridge-ba/node_modules/yaml/dist/schema/yaml-1.1/int.js"(exports2) {
     "use strict";
     var stringifyNumber = require_stringifyNumber();
     var intIdentify = (value) => typeof value === "bigint" || Number.isInteger(value);
@@ -6454,9 +6454,9 @@ var require_int3 = __commonJS({
   }
 });
 
-// ../role-ba/node_modules/yaml/dist/schema/yaml-1.1/set.js
+// ../flagridge-ba/node_modules/yaml/dist/schema/yaml-1.1/set.js
 var require_set2 = __commonJS({
-  "../role-ba/node_modules/yaml/dist/schema/yaml-1.1/set.js"(exports2) {
+  "../flagridge-ba/node_modules/yaml/dist/schema/yaml-1.1/set.js"(exports2) {
     "use strict";
     var identity = require_identity();
     var Pair = require_Pair();
@@ -6543,9 +6543,9 @@ var require_set2 = __commonJS({
   }
 });
 
-// ../role-ba/node_modules/yaml/dist/schema/yaml-1.1/timestamp.js
+// ../flagridge-ba/node_modules/yaml/dist/schema/yaml-1.1/timestamp.js
 var require_timestamp2 = __commonJS({
-  "../role-ba/node_modules/yaml/dist/schema/yaml-1.1/timestamp.js"(exports2) {
+  "../flagridge-ba/node_modules/yaml/dist/schema/yaml-1.1/timestamp.js"(exports2) {
     "use strict";
     var stringifyNumber = require_stringifyNumber();
     function parseSexagesimal(str2, asBigInt) {
@@ -6631,9 +6631,9 @@ var require_timestamp2 = __commonJS({
   }
 });
 
-// ../role-ba/node_modules/yaml/dist/schema/yaml-1.1/schema.js
+// ../flagridge-ba/node_modules/yaml/dist/schema/yaml-1.1/schema.js
 var require_schema4 = __commonJS({
-  "../role-ba/node_modules/yaml/dist/schema/yaml-1.1/schema.js"(exports2) {
+  "../flagridge-ba/node_modules/yaml/dist/schema/yaml-1.1/schema.js"(exports2) {
     "use strict";
     var map = require_map2();
     var _null = require_null2();
@@ -6675,9 +6675,9 @@ var require_schema4 = __commonJS({
   }
 });
 
-// ../role-ba/node_modules/yaml/dist/schema/tags.js
+// ../flagridge-ba/node_modules/yaml/dist/schema/tags.js
 var require_tags = __commonJS({
-  "../role-ba/node_modules/yaml/dist/schema/tags.js"(exports2) {
+  "../flagridge-ba/node_modules/yaml/dist/schema/tags.js"(exports2) {
     "use strict";
     var map = require_map2();
     var _null = require_null2();
@@ -6769,9 +6769,9 @@ var require_tags = __commonJS({
   }
 });
 
-// ../role-ba/node_modules/yaml/dist/schema/Schema.js
+// ../flagridge-ba/node_modules/yaml/dist/schema/Schema.js
 var require_Schema = __commonJS({
-  "../role-ba/node_modules/yaml/dist/schema/Schema.js"(exports2) {
+  "../flagridge-ba/node_modules/yaml/dist/schema/Schema.js"(exports2) {
     "use strict";
     var identity = require_identity();
     var map = require_map2();
@@ -6801,9 +6801,9 @@ var require_Schema = __commonJS({
   }
 });
 
-// ../role-ba/node_modules/yaml/dist/stringify/stringifyDocument.js
+// ../flagridge-ba/node_modules/yaml/dist/stringify/stringifyDocument.js
 var require_stringifyDocument = __commonJS({
-  "../role-ba/node_modules/yaml/dist/stringify/stringifyDocument.js"(exports2) {
+  "../flagridge-ba/node_modules/yaml/dist/stringify/stringifyDocument.js"(exports2) {
     "use strict";
     var identity = require_identity();
     var stringify = require_stringify2();
@@ -6881,9 +6881,9 @@ var require_stringifyDocument = __commonJS({
   }
 });
 
-// ../role-ba/node_modules/yaml/dist/doc/Document.js
+// ../flagridge-ba/node_modules/yaml/dist/doc/Document.js
 var require_Document = __commonJS({
-  "../role-ba/node_modules/yaml/dist/doc/Document.js"(exports2) {
+  "../flagridge-ba/node_modules/yaml/dist/doc/Document.js"(exports2) {
     "use strict";
     var Alias = require_Alias();
     var Collection = require_Collection();
@@ -7190,9 +7190,9 @@ var require_Document = __commonJS({
   }
 });
 
-// ../role-ba/node_modules/yaml/dist/errors.js
+// ../flagridge-ba/node_modules/yaml/dist/errors.js
 var require_errors = __commonJS({
-  "../role-ba/node_modules/yaml/dist/errors.js"(exports2) {
+  "../flagridge-ba/node_modules/yaml/dist/errors.js"(exports2) {
     "use strict";
     var YAMLError = class extends Error {
       constructor(name, pos, code, message) {
@@ -7255,9 +7255,9 @@ ${pointer}
   }
 });
 
-// ../role-ba/node_modules/yaml/dist/compose/resolve-props.js
+// ../flagridge-ba/node_modules/yaml/dist/compose/resolve-props.js
 var require_resolve_props = __commonJS({
-  "../role-ba/node_modules/yaml/dist/compose/resolve-props.js"(exports2) {
+  "../flagridge-ba/node_modules/yaml/dist/compose/resolve-props.js"(exports2) {
     "use strict";
     function resolveProps(tokens, { flow, indicator, next, offset, onError, parentIndent, startOnNewline }) {
       let spaceBefore = false;
@@ -7388,9 +7388,9 @@ var require_resolve_props = __commonJS({
   }
 });
 
-// ../role-ba/node_modules/yaml/dist/compose/util-contains-newline.js
+// ../flagridge-ba/node_modules/yaml/dist/compose/util-contains-newline.js
 var require_util_contains_newline = __commonJS({
-  "../role-ba/node_modules/yaml/dist/compose/util-contains-newline.js"(exports2) {
+  "../flagridge-ba/node_modules/yaml/dist/compose/util-contains-newline.js"(exports2) {
     "use strict";
     function containsNewline(key) {
       if (!key)
@@ -7430,9 +7430,9 @@ var require_util_contains_newline = __commonJS({
   }
 });
 
-// ../role-ba/node_modules/yaml/dist/compose/util-flow-indent-check.js
+// ../flagridge-ba/node_modules/yaml/dist/compose/util-flow-indent-check.js
 var require_util_flow_indent_check = __commonJS({
-  "../role-ba/node_modules/yaml/dist/compose/util-flow-indent-check.js"(exports2) {
+  "../flagridge-ba/node_modules/yaml/dist/compose/util-flow-indent-check.js"(exports2) {
     "use strict";
     var utilContainsNewline = require_util_contains_newline();
     function flowIndentCheck(indent, fc, onError) {
@@ -7448,9 +7448,9 @@ var require_util_flow_indent_check = __commonJS({
   }
 });
 
-// ../role-ba/node_modules/yaml/dist/compose/util-map-includes.js
+// ../flagridge-ba/node_modules/yaml/dist/compose/util-map-includes.js
 var require_util_map_includes = __commonJS({
-  "../role-ba/node_modules/yaml/dist/compose/util-map-includes.js"(exports2) {
+  "../flagridge-ba/node_modules/yaml/dist/compose/util-map-includes.js"(exports2) {
     "use strict";
     var identity = require_identity();
     function mapIncludes(ctx, items, search) {
@@ -7464,9 +7464,9 @@ var require_util_map_includes = __commonJS({
   }
 });
 
-// ../role-ba/node_modules/yaml/dist/compose/resolve-block-map.js
+// ../flagridge-ba/node_modules/yaml/dist/compose/resolve-block-map.js
 var require_resolve_block_map = __commonJS({
-  "../role-ba/node_modules/yaml/dist/compose/resolve-block-map.js"(exports2) {
+  "../flagridge-ba/node_modules/yaml/dist/compose/resolve-block-map.js"(exports2) {
     "use strict";
     var Pair = require_Pair();
     var YAMLMap = require_YAMLMap();
@@ -7572,9 +7572,9 @@ var require_resolve_block_map = __commonJS({
   }
 });
 
-// ../role-ba/node_modules/yaml/dist/compose/resolve-block-seq.js
+// ../flagridge-ba/node_modules/yaml/dist/compose/resolve-block-seq.js
 var require_resolve_block_seq = __commonJS({
-  "../role-ba/node_modules/yaml/dist/compose/resolve-block-seq.js"(exports2) {
+  "../flagridge-ba/node_modules/yaml/dist/compose/resolve-block-seq.js"(exports2) {
     "use strict";
     var YAMLSeq = require_YAMLSeq();
     var resolveProps = require_resolve_props();
@@ -7623,9 +7623,9 @@ var require_resolve_block_seq = __commonJS({
   }
 });
 
-// ../role-ba/node_modules/yaml/dist/compose/resolve-end.js
+// ../flagridge-ba/node_modules/yaml/dist/compose/resolve-end.js
 var require_resolve_end = __commonJS({
-  "../role-ba/node_modules/yaml/dist/compose/resolve-end.js"(exports2) {
+  "../flagridge-ba/node_modules/yaml/dist/compose/resolve-end.js"(exports2) {
     "use strict";
     function resolveEnd(end, offset, reqSpace, onError) {
       let comment = "";
@@ -7666,9 +7666,9 @@ var require_resolve_end = __commonJS({
   }
 });
 
-// ../role-ba/node_modules/yaml/dist/compose/resolve-flow-collection.js
+// ../flagridge-ba/node_modules/yaml/dist/compose/resolve-flow-collection.js
 var require_resolve_flow_collection = __commonJS({
-  "../role-ba/node_modules/yaml/dist/compose/resolve-flow-collection.js"(exports2) {
+  "../flagridge-ba/node_modules/yaml/dist/compose/resolve-flow-collection.js"(exports2) {
     "use strict";
     var identity = require_identity();
     var Pair = require_Pair();
@@ -7860,9 +7860,9 @@ var require_resolve_flow_collection = __commonJS({
   }
 });
 
-// ../role-ba/node_modules/yaml/dist/compose/compose-collection.js
+// ../flagridge-ba/node_modules/yaml/dist/compose/compose-collection.js
 var require_compose_collection = __commonJS({
-  "../role-ba/node_modules/yaml/dist/compose/compose-collection.js"(exports2) {
+  "../flagridge-ba/node_modules/yaml/dist/compose/compose-collection.js"(exports2) {
     "use strict";
     var identity = require_identity();
     var Scalar = require_Scalar();
@@ -7925,9 +7925,9 @@ var require_compose_collection = __commonJS({
   }
 });
 
-// ../role-ba/node_modules/yaml/dist/compose/resolve-block-scalar.js
+// ../flagridge-ba/node_modules/yaml/dist/compose/resolve-block-scalar.js
 var require_resolve_block_scalar = __commonJS({
-  "../role-ba/node_modules/yaml/dist/compose/resolve-block-scalar.js"(exports2) {
+  "../flagridge-ba/node_modules/yaml/dist/compose/resolve-block-scalar.js"(exports2) {
     "use strict";
     var Scalar = require_Scalar();
     function resolveBlockScalar(ctx, scalar, onError) {
@@ -8106,9 +8106,9 @@ var require_resolve_block_scalar = __commonJS({
   }
 });
 
-// ../role-ba/node_modules/yaml/dist/compose/resolve-flow-scalar.js
+// ../flagridge-ba/node_modules/yaml/dist/compose/resolve-flow-scalar.js
 var require_resolve_flow_scalar = __commonJS({
-  "../role-ba/node_modules/yaml/dist/compose/resolve-flow-scalar.js"(exports2) {
+  "../flagridge-ba/node_modules/yaml/dist/compose/resolve-flow-scalar.js"(exports2) {
     "use strict";
     var Scalar = require_Scalar();
     var resolveEnd = require_resolve_end();
@@ -8325,9 +8325,9 @@ var require_resolve_flow_scalar = __commonJS({
   }
 });
 
-// ../role-ba/node_modules/yaml/dist/compose/compose-scalar.js
+// ../flagridge-ba/node_modules/yaml/dist/compose/compose-scalar.js
 var require_compose_scalar = __commonJS({
-  "../role-ba/node_modules/yaml/dist/compose/compose-scalar.js"(exports2) {
+  "../flagridge-ba/node_modules/yaml/dist/compose/compose-scalar.js"(exports2) {
     "use strict";
     var identity = require_identity();
     var Scalar = require_Scalar();
@@ -8406,9 +8406,9 @@ var require_compose_scalar = __commonJS({
   }
 });
 
-// ../role-ba/node_modules/yaml/dist/compose/util-empty-scalar-position.js
+// ../flagridge-ba/node_modules/yaml/dist/compose/util-empty-scalar-position.js
 var require_util_empty_scalar_position = __commonJS({
-  "../role-ba/node_modules/yaml/dist/compose/util-empty-scalar-position.js"(exports2) {
+  "../flagridge-ba/node_modules/yaml/dist/compose/util-empty-scalar-position.js"(exports2) {
     "use strict";
     function emptyScalarPosition(offset, before, pos) {
       if (before) {
@@ -8436,9 +8436,9 @@ var require_util_empty_scalar_position = __commonJS({
   }
 });
 
-// ../role-ba/node_modules/yaml/dist/compose/compose-node.js
+// ../flagridge-ba/node_modules/yaml/dist/compose/compose-node.js
 var require_compose_node = __commonJS({
-  "../role-ba/node_modules/yaml/dist/compose/compose-node.js"(exports2) {
+  "../flagridge-ba/node_modules/yaml/dist/compose/compose-node.js"(exports2) {
     "use strict";
     var Alias = require_Alias();
     var identity = require_identity();
@@ -8542,9 +8542,9 @@ var require_compose_node = __commonJS({
   }
 });
 
-// ../role-ba/node_modules/yaml/dist/compose/compose-doc.js
+// ../flagridge-ba/node_modules/yaml/dist/compose/compose-doc.js
 var require_compose_doc = __commonJS({
-  "../role-ba/node_modules/yaml/dist/compose/compose-doc.js"(exports2) {
+  "../flagridge-ba/node_modules/yaml/dist/compose/compose-doc.js"(exports2) {
     "use strict";
     var Document = require_Document();
     var composeNode = require_compose_node();
@@ -8585,9 +8585,9 @@ var require_compose_doc = __commonJS({
   }
 });
 
-// ../role-ba/node_modules/yaml/dist/compose/composer.js
+// ../flagridge-ba/node_modules/yaml/dist/compose/composer.js
 var require_composer = __commonJS({
-  "../role-ba/node_modules/yaml/dist/compose/composer.js"(exports2) {
+  "../flagridge-ba/node_modules/yaml/dist/compose/composer.js"(exports2) {
     "use strict";
     var node_process = require("process");
     var directives = require_directives();
@@ -8793,9 +8793,9 @@ ${end.comment}` : end.comment;
   }
 });
 
-// ../role-ba/node_modules/yaml/dist/parse/cst-scalar.js
+// ../flagridge-ba/node_modules/yaml/dist/parse/cst-scalar.js
 var require_cst_scalar = __commonJS({
-  "../role-ba/node_modules/yaml/dist/parse/cst-scalar.js"(exports2) {
+  "../flagridge-ba/node_modules/yaml/dist/parse/cst-scalar.js"(exports2) {
     "use strict";
     var resolveBlockScalar = require_resolve_block_scalar();
     var resolveFlowScalar = require_resolve_flow_scalar();
@@ -8978,9 +8978,9 @@ var require_cst_scalar = __commonJS({
   }
 });
 
-// ../role-ba/node_modules/yaml/dist/parse/cst-stringify.js
+// ../flagridge-ba/node_modules/yaml/dist/parse/cst-stringify.js
 var require_cst_stringify = __commonJS({
-  "../role-ba/node_modules/yaml/dist/parse/cst-stringify.js"(exports2) {
+  "../flagridge-ba/node_modules/yaml/dist/parse/cst-stringify.js"(exports2) {
     "use strict";
     var stringify = (cst) => "type" in cst ? stringifyToken(cst) : stringifyItem(cst);
     function stringifyToken(token) {
@@ -9039,9 +9039,9 @@ var require_cst_stringify = __commonJS({
   }
 });
 
-// ../role-ba/node_modules/yaml/dist/parse/cst-visit.js
+// ../flagridge-ba/node_modules/yaml/dist/parse/cst-visit.js
 var require_cst_visit = __commonJS({
-  "../role-ba/node_modules/yaml/dist/parse/cst-visit.js"(exports2) {
+  "../flagridge-ba/node_modules/yaml/dist/parse/cst-visit.js"(exports2) {
     "use strict";
     var BREAK = Symbol("break visit");
     var SKIP = Symbol("skip children");
@@ -9101,9 +9101,9 @@ var require_cst_visit = __commonJS({
   }
 });
 
-// ../role-ba/node_modules/yaml/dist/parse/cst.js
+// ../flagridge-ba/node_modules/yaml/dist/parse/cst.js
 var require_cst = __commonJS({
-  "../role-ba/node_modules/yaml/dist/parse/cst.js"(exports2) {
+  "../flagridge-ba/node_modules/yaml/dist/parse/cst.js"(exports2) {
     "use strict";
     var cstScalar = require_cst_scalar();
     var cstStringify = require_cst_stringify();
@@ -9203,9 +9203,9 @@ var require_cst = __commonJS({
   }
 });
 
-// ../role-ba/node_modules/yaml/dist/parse/lexer.js
+// ../flagridge-ba/node_modules/yaml/dist/parse/lexer.js
 var require_lexer = __commonJS({
-  "../role-ba/node_modules/yaml/dist/parse/lexer.js"(exports2) {
+  "../flagridge-ba/node_modules/yaml/dist/parse/lexer.js"(exports2) {
     "use strict";
     var cst = require_cst();
     function isEmpty(ch) {
@@ -9787,9 +9787,9 @@ var require_lexer = __commonJS({
   }
 });
 
-// ../role-ba/node_modules/yaml/dist/parse/line-counter.js
+// ../flagridge-ba/node_modules/yaml/dist/parse/line-counter.js
 var require_line_counter = __commonJS({
-  "../role-ba/node_modules/yaml/dist/parse/line-counter.js"(exports2) {
+  "../flagridge-ba/node_modules/yaml/dist/parse/line-counter.js"(exports2) {
     "use strict";
     var LineCounter = class {
       constructor() {
@@ -9818,9 +9818,9 @@ var require_line_counter = __commonJS({
   }
 });
 
-// ../role-ba/node_modules/yaml/dist/parse/parser.js
+// ../flagridge-ba/node_modules/yaml/dist/parse/parser.js
 var require_parser = __commonJS({
-  "../role-ba/node_modules/yaml/dist/parse/parser.js"(exports2) {
+  "../flagridge-ba/node_modules/yaml/dist/parse/parser.js"(exports2) {
     "use strict";
     var node_process = require("process");
     var cst = require_cst();
@@ -10688,9 +10688,9 @@ var require_parser = __commonJS({
   }
 });
 
-// ../role-ba/node_modules/yaml/dist/public-api.js
+// ../flagridge-ba/node_modules/yaml/dist/public-api.js
 var require_public_api = __commonJS({
-  "../role-ba/node_modules/yaml/dist/public-api.js"(exports2) {
+  "../flagridge-ba/node_modules/yaml/dist/public-api.js"(exports2) {
     "use strict";
     var composer = require_composer();
     var Document = require_Document();
@@ -10785,9 +10785,9 @@ var require_public_api = __commonJS({
   }
 });
 
-// ../role-ba/node_modules/yaml/dist/index.js
+// ../flagridge-ba/node_modules/yaml/dist/index.js
 var require_dist = __commonJS({
-  "../role-ba/node_modules/yaml/dist/index.js"(exports2) {
+  "../flagridge-ba/node_modules/yaml/dist/index.js"(exports2) {
     "use strict";
     var composer = require_composer();
     var Document = require_Document();
@@ -10837,17 +10837,17 @@ var require_dist = __commonJS({
   }
 });
 
-// ../role-ba/plugins/ba/tools/session-bootstrap.mjs
+// ../flagridge-ba/plugins/ba/tools/session-bootstrap.mjs
 var import_node_fs4 = require("node:fs");
 var import_node_path4 = require("node:path");
 var import_node_url = require("node:url");
 
-// ../role-ba/node_modules/@flagridge/knowledge/dist/index.js
+// ../flagridge-ba/node_modules/@flagridge/knowledge/dist/index.js
 var import_node_fs = require("node:fs");
 var import_node_path = require("node:path");
 var import_gray_matter = __toESM(require_gray_matter(), 1);
 
-// ../role-ba/node_modules/zod/v3/external.js
+// ../flagridge-ba/node_modules/zod/v3/external.js
 var external_exports = {};
 __export(external_exports, {
   BRAND: () => BRAND,
@@ -10959,7 +10959,7 @@ __export(external_exports, {
   void: () => voidType
 });
 
-// ../role-ba/node_modules/zod/v3/helpers/util.js
+// ../flagridge-ba/node_modules/zod/v3/helpers/util.js
 var util;
 (function(util2) {
   util2.assertEqual = (_) => {
@@ -11093,7 +11093,7 @@ var getParsedType = (data) => {
   }
 };
 
-// ../role-ba/node_modules/zod/v3/ZodError.js
+// ../flagridge-ba/node_modules/zod/v3/ZodError.js
 var ZodIssueCode = util.arrayToEnum([
   "invalid_type",
   "invalid_literal",
@@ -11211,7 +11211,7 @@ ZodError.create = (issues) => {
   return error;
 };
 
-// ../role-ba/node_modules/zod/v3/locales/en.js
+// ../flagridge-ba/node_modules/zod/v3/locales/en.js
 var errorMap = (issue, _ctx) => {
   let message;
   switch (issue.code) {
@@ -11314,7 +11314,7 @@ var errorMap = (issue, _ctx) => {
 };
 var en_default = errorMap;
 
-// ../role-ba/node_modules/zod/v3/errors.js
+// ../flagridge-ba/node_modules/zod/v3/errors.js
 var overrideErrorMap = en_default;
 function setErrorMap(map) {
   overrideErrorMap = map;
@@ -11323,7 +11323,7 @@ function getErrorMap() {
   return overrideErrorMap;
 }
 
-// ../role-ba/node_modules/zod/v3/helpers/parseUtil.js
+// ../flagridge-ba/node_modules/zod/v3/helpers/parseUtil.js
 var makeIssue = (params) => {
   const { data, path, errorMaps, issueData } = params;
   const fullPath = [...path, ...issueData.path || []];
@@ -11433,14 +11433,14 @@ var isDirty = (x) => x.status === "dirty";
 var isValid = (x) => x.status === "valid";
 var isAsync = (x) => typeof Promise !== "undefined" && x instanceof Promise;
 
-// ../role-ba/node_modules/zod/v3/helpers/errorUtil.js
+// ../flagridge-ba/node_modules/zod/v3/helpers/errorUtil.js
 var errorUtil;
 (function(errorUtil2) {
   errorUtil2.errToObj = (message) => typeof message === "string" ? { message } : message || {};
   errorUtil2.toString = (message) => typeof message === "string" ? message : message?.message;
 })(errorUtil || (errorUtil = {}));
 
-// ../role-ba/node_modules/zod/v3/types.js
+// ../flagridge-ba/node_modules/zod/v3/types.js
 var ParseInputLazyPath = class {
   constructor(parent, value, path, key) {
     this._cachedPath = [];
@@ -14888,7 +14888,7 @@ var coerce = {
 };
 var NEVER = INVALID;
 
-// ../role-ba/node_modules/@flagridge/knowledge/dist/index.js
+// ../flagridge-ba/node_modules/@flagridge/knowledge/dist/index.js
 var ObsoleteToolBindingSchema = external_exports.object({
   /** Identifier of the obsolete tool or binding (e.g. legacy tracker name). */
   toolId: external_exports.string().min(1),
@@ -15051,7 +15051,7 @@ function parseScopedPrecedentFile(path, level) {
   };
 }
 
-// ../role-ba/node_modules/@flagridge/contracts/dist/git-host.js
+// ../flagridge-ba/node_modules/@flagridge/contracts/dist/git-host.js
 var GitHostProviderSchema = external_exports.enum(["gitlab", "github"]);
 var CreateMergeRequestRequestSchema = external_exports.object({
   contract: external_exports.literal("developer.merge-request.remote-preview"),
@@ -15078,12 +15078,12 @@ var CiProviderPreviewSchema = external_exports.object({
   blockedReason: external_exports.string().optional()
 });
 
-// ../role-ba/node_modules/@flagridge/contracts/dist/ids.js
+// ../flagridge-ba/node_modules/@flagridge/contracts/dist/ids.js
 var RequirementIdSchema = external_exports.string().regex(/^(REQ-[A-Z][A-Z0-9]*-\d{3,}|[A-Z][A-Z0-9]*-(?:FR|NFR|BR)\d+)$/);
 var StoryIdSchema = external_exports.string().regex(/^US-[A-Z][A-Z0-9]*-\d{3,}$/);
 var RepositoryIdSchema = external_exports.string().regex(/^[a-z0-9][a-z0-9._-]{0,62}$/);
 
-// ../role-ba/node_modules/@flagridge/contracts/dist/story.js
+// ../flagridge-ba/node_modules/@flagridge/contracts/dist/story.js
 var CoverageStatusSchema = external_exports.enum([
   "PASS",
   "FAIL",
@@ -15214,7 +15214,7 @@ var ChangeRecordSchema = external_exports.object({
   authorRole: external_exports.literal("quality")
 });
 
-// ../role-ba/node_modules/@flagridge/contracts/dist/planning-schemas.js
+// ../flagridge-ba/node_modules/@flagridge/contracts/dist/planning-schemas.js
 var PHASES = [
   "request",
   "discovery",
@@ -15657,16 +15657,16 @@ var PlanningStateFields = {
   acceptanceActions: external_exports.record(external_exports.string(), external_exports.string()).optional()
 };
 
-// ../role-ba/node_modules/@flagridge/contracts/dist/acceptance-integrity.js
+// ../flagridge-ba/node_modules/@flagridge/contracts/dist/acceptance-integrity.js
 var GENESIS = "0".repeat(64);
 
-// ../role-ba/node_modules/@flagridge/contracts/dist/user-approval.js
+// ../flagridge-ba/node_modules/@flagridge/contracts/dist/user-approval.js
 var import_node_async_hooks = require("node:async_hooks");
 var USER_APPROVAL_TTL_MS = 10 * 60 * 1e3;
 var channelStore = new import_node_async_hooks.AsyncLocalStorage();
 var lease = new import_node_async_hooks.AsyncLocalStorage();
 
-// ../role-ba/node_modules/@flagridge/contracts/dist/planning.js
+// ../flagridge-ba/node_modules/@flagridge/contracts/dist/planning.js
 var Via = external_exports.enum(["html-review", "approved", "chat", "system"]).default("chat");
 var ReviewStatus = external_exports.enum(["pending", "accepted", "rejected"]);
 var AcDecision = external_exports.object({
@@ -15783,7 +15783,7 @@ var PlanningCommandSchemas = [
 ];
 var PLANNING_ACTIONS = new Set(PlanningCommandSchemas.map((schema) => schema.shape.action.value));
 
-// ../role-ba/node_modules/@flagridge/contracts/dist/approval-audit.js
+// ../flagridge-ba/node_modules/@flagridge/contracts/dist/approval-audit.js
 var APPROVAL_TRUST = ["client-response", "independent-human", "review-page", "host-attested", "test-only"];
 var ApprovalSubjectSchema = external_exports.object({
   type: external_exports.enum(["story", "decision", "service", "requirement", "criterion", "review", "work-item"]),
@@ -15808,7 +15808,7 @@ var ApprovalRecordSchema = external_exports.object({
   workItemRevision: external_exports.number().int()
 });
 
-// ../role-ba/node_modules/@flagridge/contracts/dist/workflow.js
+// ../flagridge-ba/node_modules/@flagridge/contracts/dist/workflow.js
 var SUPPORTED_WORKFLOW_VERSIONS = ["1.0.0", "1.1.0"];
 var WorkflowStageSchema = external_exports.enum([
   "draft",
@@ -16250,10 +16250,10 @@ var WorkflowCommandSchema = external_exports.discriminatedUnion("action", [
   })
 ]);
 
-// ../role-ba/node_modules/@flagridge/contracts/dist/action-plan.js
+// ../flagridge-ba/node_modules/@flagridge/contracts/dist/action-plan.js
 var import_node_crypto = require("node:crypto");
 
-// ../role-ba/node_modules/@flagridge/contracts/dist/authority.js
+// ../flagridge-ba/node_modules/@flagridge/contracts/dist/authority.js
 var DecisionKindSchema = external_exports.enum([
   "architecture_decision",
   "story_behavior",
@@ -16290,7 +16290,7 @@ function authorityProblems(plan) {
   return problems;
 }
 
-// ../role-ba/node_modules/@flagridge/contracts/dist/approval.js
+// ../flagridge-ba/node_modules/@flagridge/contracts/dist/approval.js
 var ApprovalOperationSchema = external_exports.enum([
   "external_record_create",
   "external_record_update",
@@ -16319,7 +16319,7 @@ function canonicalize(value) {
   return value;
 }
 
-// ../role-ba/node_modules/@flagridge/contracts/dist/action-plan.js
+// ../flagridge-ba/node_modules/@flagridge/contracts/dist/action-plan.js
 var ACTION_PLAN_CONTRACT = "flagridge.action.plan";
 var ACTION_PLAN_VERSION = 1;
 var ActionPlanBaseSchema = external_exports.object({
@@ -16368,7 +16368,7 @@ function actionPlanFingerprint(body) {
   return `sha256:${digest}`;
 }
 
-// ../role-ba/node_modules/@flagridge/contracts/dist/jira-orchestration.js
+// ../flagridge-ba/node_modules/@flagridge/contracts/dist/jira-orchestration.js
 var ContractMeta = external_exports.object({
   contract: external_exports.string().min(1),
   version: external_exports.string().regex(/^\d+\.\d+\.\d+$/)
@@ -16612,7 +16612,7 @@ var QualityWpReportSchema = ContractMeta.extend({
   }).optional()
 });
 
-// ../role-ba/node_modules/@flagridge/contracts/dist/review-submission.js
+// ../flagridge-ba/node_modules/@flagridge/contracts/dist/review-submission.js
 var REVIEW_VIEWS = ["requirements", "prototype", "story-plan", "stories", "contracts"];
 var ReviewViewSchema = external_exports.enum(REVIEW_VIEWS);
 var Mark = external_exports.enum(["pending", "accepted", "rejected"]);
@@ -16696,7 +16696,7 @@ var ReviewSubmissionSchema = external_exports.object({
   waivers: external_exports.array(external_exports.object({ kind: external_exports.string().min(1).max(100), requirementId: RequirementIdSchema.optional(), reason: external_exports.string().min(3).max(1e3) })).default([])
 });
 
-// ../role-ba/node_modules/@flagridge/contracts/dist/prototype-viewer.js
+// ../flagridge-ba/node_modules/@flagridge/contracts/dist/prototype-viewer.js
 var PROTOTYPE_CSS = `
 main.wide{max-width:1360px}
 .pv-head{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:4px 0 10px}
@@ -17242,7 +17242,7 @@ setMode('preview');drawScenarios();render();
 })()}
 `;
 
-// ../role-ba/node_modules/@flagridge/contracts/dist/review-html.js
+// ../flagridge-ba/node_modules/@flagridge/contracts/dist/review-html.js
 var CSS = `
 :root{--bg:#fff;--fg:#1d2330;--muted:#5d6678;--line:#d9dde6;--card:#f7f8fb;--accent:#2457d6;--ok:#17803d;--bad:#b42318;--warn:#a15c00;--okbg:#e7f6ec;--badbg:#fdeceb;--on-accent:#fff}
 @media (prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#14171f;--fg:#e6e9f0;--muted:#9aa3b5;--line:#2c3242;--card:#1c202b;--accent:#7aa2ff;--ok:#5ad08a;--bad:#ff8a80;--warn:#ffc266;--okbg:#14301f;--badbg:#3a1a18;--on-accent:#0b1020}}
@@ -17414,7 +17414,7 @@ ${PROTOTYPE_SCRIPT}
 })();
 `;
 
-// ../role-ba/node_modules/@flagridge/contracts/dist/command-catalog.js
+// ../flagridge-ba/node_modules/@flagridge/contracts/dist/command-catalog.js
 var PATTERN_HINT = 'A chat, message feed, comment thread or journal shown as messages is kind conversation (conversation: authorField, timeField, textField, outgoingValues, voiceField, attachments, composer). Any other pattern no kind represents (a board, a calendar, a timeline, a map-like layout) is kind custom: HTML, CSS and script in a sandboxed frame, with reason and parts. Never show such a pattern as a table or encode its look as a data column ("Side in chat"); if neither fits, tell the user what cannot be shown and record it in limitations.';
 var USE = {
   "revise-acceptance": "Change the TEXT of one or more existing acceptance criteria, each by its stable id (REQ-...-AC-nn). Only those criteria change: their revision goes up, their review returns to pending, and the earlier decision and remark are kept as 'previous'. Other criteria are not touched. expectedRevision (optional) refuses the edit if the criterion changed since you read it.",
@@ -17424,14 +17424,14 @@ var USE = {
   "review-requirements": "Record marks and remarks on criteria, change scope, add or remove criteria. To only reword existing criteria prefer revise-acceptance."
 };
 
-// ../role-ba/node_modules/@flagridge/contracts/dist/secret-redaction.js
+// ../flagridge-ba/node_modules/@flagridge/contracts/dist/secret-redaction.js
 var inherited = Object.freeze(Object.fromEntries(Object.entries(process.env).filter((entry) => typeof entry[1] === "string")));
 
-// ../role-ba/node_modules/@flagridge/contracts/dist/credential-source.js
+// ../flagridge-ba/node_modules/@flagridge/contracts/dist/credential-source.js
 var MAX_SETTINGS = 16 * 1024 * 1024;
 var caseless = process.platform === "win32";
 
-// ../role-ba/node_modules/@flagridge/contracts/dist/index.js
+// ../flagridge-ba/node_modules/@flagridge/contracts/dist/index.js
 var ContractMetaSchema = external_exports.object({
   contract: external_exports.string().min(1),
   version: external_exports.string().regex(/^\d+\.\d+\.\d+$/)
@@ -17666,7 +17666,7 @@ var QualityNormProposalSchema = ContractMetaSchema.extend({
   binding: external_exports.literal(false)
 });
 
-// ../role-ba/node_modules/@flagridge/project-config/dist/index.js
+// ../flagridge-ba/node_modules/@flagridge/project-config/dist/index.js
 var import_node_fs2 = require("node:fs");
 var import_node_path2 = require("node:path");
 var import_yaml = __toESM(require_dist(), 1);
@@ -17744,7 +17744,7 @@ function loadProjectConfig(repoRoot2) {
   };
 }
 
-// ../role-ba/node_modules/@flagridge/plugin-sdk/dist/index.js
+// ../flagridge-ba/node_modules/@flagridge/plugin-sdk/dist/index.js
 var import_node_path3 = require("node:path");
 var import_node_fs3 = require("node:fs");
 var SESSION_BOOTSTRAP_VALUE_FLAGS = /* @__PURE__ */ new Set(["--repo", "--stage", "--latest"]);
@@ -17898,7 +17898,7 @@ function checkPluginVersion(opts) {
   };
 }
 
-// ../role-ba/plugins/ba/tools/session-bootstrap.mjs
+// ../flagridge-ba/plugins/ba/tools/session-bootstrap.mjs
 var pluginRoot = (0, import_node_path4.join)((0, import_node_path4.dirname)((0, import_node_url.fileURLToPath)(__import_meta_url)), "..");
 var pluginJson = JSON.parse(
   (0, import_node_fs4.readFileSync)((0, import_node_path4.join)(pluginRoot, ".claude-plugin/plugin.json"), "utf8")
