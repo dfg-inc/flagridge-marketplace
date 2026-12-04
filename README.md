@@ -28,7 +28,10 @@ plugin/           плагин Claude Code praxis-qa
   skills/         qa-coverage (+ scripts/tc.rb, references/templates.md), qa-cases,
                   e2e-plan (+ шаблон плана), e2e-discovery,
                   e2e-author (+ references: порядок работы, шаблоны, приёмы), e2e-updater,
-                  ci-wiring (+ образцы GitLab и GitHub)
+                  ci-wiring (+ образцы GitLab и GitHub),
+                  session-start, quality-status, resume-qa, review-work-package, verify-work-package,
+                  present-plan, local-workflow (роль Quality из flagridge-quality 0.1.0-alpha.50;
+                  вызывают инструменты Runtime flagridge_*, файлы tools/ и prompts/ остались в marketplace)
   commands/       mutate
   templates/      qa.yml: шаблон конфига проекта
 .claude-plugin/   локальный marketplace для установки плагина
