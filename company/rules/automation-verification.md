@@ -1,11 +1,11 @@
 ---
-id: praxis.qa.automation-verification
+id: flagridge.qa.automation-verification
 title: "Покрытие автотестами засчитывается по прочитанному примеру"
 roles: [qa, developer]
 stages: [quality, implement]
 severity: mandatory
 overridable: true
-sourceDoc: praxis-qa/company/rules/automation-verification.md
+sourceDoc: flagridge-qa/company/rules/automation-verification.md
 ---
 
 Поле кейса `automation` перечисляет автотесты, которые его проверяют:

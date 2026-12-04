@@ -1,14 +1,14 @@
 ---
-id: praxis.qa.qa-pipeline
-title: "Скиллы praxis-qa: какой брать и в каком порядке"
+id: flagridge.qa.qa-pipeline
+title: "Скиллы flagridge-qa: какой брать и в каком порядке"
 roles: [qa, developer]
 stages: [quality, implement]
 severity: mandatory
 overridable: true
-sourceDoc: praxis-qa/company/rules/qa-pipeline.md
+sourceDoc: flagridge-qa/company/rules/qa-pipeline.md
 ---
 
-Скиллы ставятся плагином `praxis-qa` (каталог `plugin/` пакета) и читают проект только через `.praxis/qa.yml`.
+Скиллы ставятся плагином `flagridge-qa` (каталог `plugin/` пакета) и читают проект только через `.flagridge/qa.yml`.
 
 | Задача | Скилл | Чего не делает |
 |---|---|---|
@@ -21,8 +21,8 @@ sourceDoc: praxis-qa/company/rules/qa-pipeline.md
 | Ворота CI: проверка кейсов, линт E2E, Smoke на MR и деплой, Regression по расписанию, уведомления | `ci-wiring` | не пишет тесты |
 | Проверить, ловят ли тесты ошибки (mutation testing) | команда `/mutate` | |
 
-**Конвейер один:** `qa-coverage` (или `qa-cases`) → `e2e-plan` (для пачки кейсов; на отдельный экран хватает плана `e2e-author`, перед ним при необходимости `e2e-discovery`) → `e2e-author` → `e2e-updater`, ворота ставит `ci-wiring`. Организация набора, данные, стенд и машинные проверки: `praxis.qa.e2e-suite-structure`, `praxis.qa.e2e-test-data`, `praxis.qa.e2e-environment-and-access`, `praxis.qa.e2e-enforcement`. Кейсы пишутся только в `test_cases.root`; автотесты отмечаются в поле `automation` своих кейсов; после каждого шага `tc.rb check` зелёный.
+**Конвейер один:** `qa-coverage` (или `qa-cases`) → `e2e-plan` (для пачки кейсов; на отдельный экран хватает плана `e2e-author`, перед ним при необходимости `e2e-discovery`) → `e2e-author` → `e2e-updater`, ворота ставит `ci-wiring`. Организация набора, данные, стенд и машинные проверки: `flagridge.qa.e2e-suite-structure`, `flagridge.qa.e2e-test-data`, `flagridge.qa.e2e-environment-and-access`, `flagridge.qa.e2e-enforcement`. Кейсы пишутся только в `test_cases.root`; автотесты отмечаются в поле `automation` своих кейсов; после каждого шага `tc.rb check` зелёный.
 
-**Приёмка рабочего пакета** идёт по `praxis.qa.wp-acceptance`: критерии приёмки → требования (`spec`) → кейсы → автотесты → прогон → вердикт.
+**Приёмка рабочего пакета** идёт по `flagridge.qa.wp-acceptance`: критерии приёмки → требования (`spec`) → кейсы → автотесты → прогон → вердикт.
 
-Нет `.praxis/qa.yml` — первый шаг любого скилла: создать его из шаблона с подтверждением пользователя (`praxis.qa.qa-config`).
+Нет `.flagridge/qa.yml` — первый шаг любого скилла: создать его из шаблона с подтверждением пользователя (`flagridge.qa.qa-config`).

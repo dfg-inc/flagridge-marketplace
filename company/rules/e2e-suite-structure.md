@@ -1,14 +1,14 @@
 ---
-id: praxis.qa.e2e-suite-structure
+id: flagridge.qa.e2e-suite-structure
 title: "E2E: организация набора — каталоги, проекты запуска, документация"
 roles: [qa, developer]
 stages: [quality, implement]
 severity: mandatory
 overridable: true
-sourceDoc: praxis-qa/company/rules/e2e-suite-structure.md
+sourceDoc: flagridge-qa/company/rules/e2e-suite-structure.md
 ---
 
-Корень набора — `layers.e2e.dir` из `.praxis/qa.yml`. Имена каталогов проект может заменить своими, роли каталогов нет.
+Корень набора — `layers.e2e.dir` из `.flagridge/qa.yml`. Имена каталогов проект может заменить своими, роли каталогов нет.
 
 | Что | Роль | Чего там нет |
 |---|---|---|
@@ -38,4 +38,4 @@ sourceDoc: praxis-qa/company/rules/e2e-suite-structure.md
 - данные стенда и CI-джоб;
 - **по одному документу на домен**: таблица «кейс → спека», данные домена, что не автоматизировано и почему, факты о локаторах, находки о стенде. Новый домен заводится по образцу существующего.
 
-Новое механически проверяемое правило идёт в линтер или проверку диффа (`praxis.qa.e2e-enforcement`), а не только в текст.
+Новое механически проверяемое правило идёт в линтер или проверку диффа (`flagridge.qa.e2e-enforcement`), а не только в текст.

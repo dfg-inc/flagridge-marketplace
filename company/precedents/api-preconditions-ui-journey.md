@@ -1,5 +1,5 @@
 ---
-id: praxis.qa.precedent.api-preconditions-ui-journey
+id: flagridge.qa.precedent.api-preconditions-ui-journey
 title: "Предусловия можно строить через API, путь теста идёт через экран"
 roles: [qa]
 stages: [quality]

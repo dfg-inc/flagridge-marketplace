@@ -1,14 +1,14 @@
 ---
-id: praxis.qa.e2e-enforcement
+id: flagridge.qa.e2e-enforcement
 title: "E2E: что проверяет машина — линтер набора и проверка диффа"
 roles: [qa, developer]
 stages: [quality, implement]
 severity: mandatory
 overridable: true
-sourceDoc: praxis-qa/company/rules/e2e-enforcement.md
+sourceDoc: flagridge-qa/company/rules/e2e-enforcement.md
 ---
 
-Что можно проверить машиной, проверяет машина; на ревью остаётся остальное. Проверки ставятся в хук перед пушем и в **блокирующий** джоб CI (`praxis.qa.ci-gates`): хук обходится флагом, джоб нет. Команда — `layers.e2e.lint`.
+Что можно проверить машиной, проверяет машина; на ревью остаётся остальное. Проверки ставятся в хук перед пушем и в **блокирующий** джоб CI (`flagridge.qa.ci-gates`): хук обходится флагом, джоб нет. Команда — `layers.e2e.lint`.
 
 **Линтер набора.**
 - Везде в наборе: фиксированные паузы, ожидание «тишины сети», ожидание по селектору, принудительные действия, пауза отладчика, сфокусированный тест, хэндлы элементов; утверждения, которые сами ждут (`toBeVisible()`, а не `isVisible()`); необёрнутые обещания; `expect` под условием; тест без утверждения; вложенность `describe` не глубже 2; хуки группы сверху в порядке `beforeAll`, `beforeEach`, `afterEach`, `afterAll`.

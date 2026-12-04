@@ -1,5 +1,5 @@
 ---
-id: praxis.qa.precedent.check-changes-alone
+id: flagridge.qa.precedent.check-changes-alone
 title: "Проверка меняется отдельным коммитом, а не вместе с кодом приложения"
 roles: [qa, developer]
 stages: [quality, implement]

@@ -1,5 +1,5 @@
 ---
-id: praxis.qa.precedent.record-mismatch-not-fix
+id: flagridge.qa.precedent.record-mismatch-not-fix
 title: "Анализ покрытия фиксирует расхождения, но не правит код"
 roles: [qa]
 stages: [quality]

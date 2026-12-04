@@ -1,6 +1,6 @@
 {
-  "name": "praxis-qa",
+  "name": "flagridge-qa",
   "version": "0.1.0",
-  "description": "QA-фаза Praxis: покрытие и тест-кейсы (позитивные и негативные) в репозитории проекта, E2E-автотесты, ворота CI и mutation testing. Проект описывает себя в .praxis/qa.yml; правила грузятся датасетом знаний Praxis (company/).",
-  "keywords": ["qa", "testing", "test-cases", "e2e", "ci", "praxis"]
+  "description": "QA-фаза Flagridge: покрытие и тест-кейсы (позитивные и негативные) в репозитории проекта, E2E-автотесты, ворота CI и mutation testing. Проект описывает себя в .flagridge/qa.yml; правила грузятся датасетом знаний Flagridge (company/).",
+  "keywords": ["qa", "testing", "test-cases", "e2e", "ci", "flagridge"]
 }

@@ -1,11 +1,11 @@
 ---
-id: praxis.qa.smoke-and-regression
+id: flagridge.qa.smoke-and-regression
 title: "Smoke и Regression: ворота сборки и всё остальное"
 roles: [qa, developer]
 stages: [quality, implement]
 severity: mandatory
 overridable: true
-sourceDoc: praxis-qa/company/rules/smoke-and-regression.md
+sourceDoc: flagridge-qa/company/rules/smoke-and-regression.md
 ---
 
 **Smoke** (`suite: smoke`) — ворота сборки. Кейс попадает в Smoke, только если верны все условия:

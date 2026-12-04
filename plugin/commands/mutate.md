@@ -4,7 +4,7 @@ description: Mutation-test the given files (or the working diff) and kill the su
 
 Run mutation testing, then close the loop: read the survivors, write the assertions that kill them, re-run until the score stops moving.
 
-Target: $ARGUMENTS (if empty, the files changed against `project.main_branch` from `.praxis/qa.yml`).
+Target: $ARGUMENTS (if empty, the files changed against `project.main_branch` from `.flagridge/qa.yml`).
 
 ## Steps
 

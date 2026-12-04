@@ -1,12 +1,12 @@
 #!/usr/bin/env ruby
 # frozen_string_literal: true
 
-# praxis-qa: репозиторий тест-кейсов (формат см. ../references/templates.md). Запускается из корня проекта.
+# flagridge-qa: репозиторий тест-кейсов (формат см. ../references/templates.md). Запускается из корня проекта.
 #   ruby tc.rb build [root] [module ...]                 _matrix.md, _index.md, <module>/_coverage-report.md
 #   ruby tc.rb check [root] [module ...]                 формат, ссылки, оракул, приоритет, пути автотестов, Smoke, свежесть
 #   ruby tc.rb risk  [root] <module> [--since=YYYY-MM-DD] вероятность по истории исправлений (терцили внутри модуля),
 #                                                          переписывает В/Риск в _requirements.md и priority в кейсах
-# root по умолчанию test_cases.root из .praxis/qa.yml (или --config=PATH). Без конфига работают значения по умолчанию.
+# root по умолчанию test_cases.root из .flagridge/qa.yml (или --config=PATH). Без конфига работают значения по умолчанию.
 # Источник истины: _requirements.md и TC-*.md. Производные файлы руками не правятся. Только стандартная библиотека Ruby.
 
 require "yaml"
@@ -30,7 +30,7 @@ REQ_STATUSES = ["подтверждено", "не подтверждено", "о
 PRIO_ORDER = {"high" => 3, "medium" => 2, "low" => 1}.freeze
 
 config_arg = ARGV.find { |a| a.start_with?("--config=") }&.split("=", 2)&.last
-CONFIG_PATH = config_arg || ".praxis/qa.yml"
+CONFIG_PATH = config_arg || ".flagridge/qa.yml"
 abort "tc.rb: конфиг не найден: #{CONFIG_PATH}" if config_arg && !File.file?(CONFIG_PATH)
 CONFIG = File.file?(CONFIG_PATH) ? (YAML.safe_load(File.read(CONFIG_PATH)) || {}) : {}
 

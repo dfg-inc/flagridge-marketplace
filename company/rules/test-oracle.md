@@ -1,18 +1,18 @@
 ---
-id: praxis.qa.test-oracle
+id: flagridge.qa.test-oracle
 title: "Оракул: откуда известно ожидаемое поведение"
 roles: [qa, developer]
 stages: [quality, implement]
 severity: mandatory
 overridable: true
-sourceDoc: praxis-qa/company/rules/test-oracle.md
+sourceDoc: flagridge-qa/company/rules/test-oracle.md
 ---
 
 Оракул отвечает только на вопрос «откуда известно, каким должно быть поведение». Наличие автотеста на оракул не влияет: тест, написанный по коду, закрепляет то, что код делает, а не то, что задумано.
 
 | Оракул | Источник | Статус требования |
 |---|---|---|
-| `spec` | утверждённая спецификация, тикет, критерий приёмки рабочего пакета Praxis (`requirements.sources`) | подтверждено |
+| `spec` | утверждённая спецификация, тикет, критерий приёмки рабочего пакета Flagridge (`requirements.sources`) | подтверждено |
 | `confirmed` | ответ владельца продукта в этом прогоне | подтверждено |
 | `observed` | поведение описано людьми по прогону на стенде (`requirements.observed`), владелец не утверждал | не подтверждено |
 | `code-derived` | восстановлено из кода, тестов, описи функций | не подтверждено |

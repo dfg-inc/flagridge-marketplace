@@ -1,11 +1,11 @@
 ---
-id: praxis.qa.risk-and-priority
+id: flagridge.qa.risk-and-priority
 title: "Риск и приоритет требований и кейсов"
 roles: [qa]
 stages: [quality]
 severity: mandatory
 overridable: true
-sourceDoc: praxis-qa/company/rules/risk-and-priority.md
+sourceDoc: flagridge-qa/company/rules/risk-and-priority.md
 ---
 
 **Риск = Вероятность (1–3) × Влияние (1–3).**
@@ -22,4 +22,4 @@ sourceDoc: praxis-qa/company/rules/risk-and-priority.md
 
 **Приоритет:** риск 6–9 `high`, 3–4 `medium`, 1–2 `low`. Приоритет кейса = максимальный приоритет его требований (`tc.rb check` проверяет, `tc.rb risk` переписывает). Ожидаемо, что high не больше половины требований модуля; если больше, пути узлов слишком широкие или влияние завышено.
 
-Приоритет определяет глубину проектирования (`praxis.qa.test-design-techniques`), но не состав Smoke (`praxis.qa.smoke-and-regression`).
+Приоритет определяет глубину проектирования (`flagridge.qa.test-design-techniques`), но не состав Smoke (`flagridge.qa.smoke-and-regression`).

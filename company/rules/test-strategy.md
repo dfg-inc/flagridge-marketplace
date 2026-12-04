@@ -1,14 +1,14 @@
 ---
-id: praxis.qa.test-strategy
+id: flagridge.qa.test-strategy
 title: "Стратегия тестирования: какой слой проверяет что"
 roles: [qa, developer]
 stages: [quality, implement]
 severity: mandatory
 overridable: true
-sourceDoc: praxis-qa/company/rules/test-strategy.md
+sourceDoc: flagridge-qa/company/rules/test-strategy.md
 ---
 
-Каждая проверка живёт на одном, самом дешёвом слое, который её способен поймать. Слои проекта и их команды: `layers` в `.praxis/qa.yml`.
+Каждая проверка живёт на одном, самом дешёвом слое, который её способен поймать. Слои проекта и их команды: `layers` в `.flagridge/qa.yml`.
 
 | Слой | Проверяет | Не проверяет |
 |---|---|---|

@@ -1,11 +1,11 @@
 ---
-id: praxis.qa.test-design-techniques
+id: flagridge.qa.test-design-techniques
 title: "Техники тест-дизайна: откуда берутся позитивные и негативные кейсы"
 roles: [qa, developer]
 stages: [quality, implement]
 severity: mandatory
 overridable: true
-sourceDoc: praxis-qa/company/rules/test-design-techniques.md
+sourceDoc: flagridge-qa/company/rules/test-design-techniques.md
 ---
 
 Каждый кейс несёт поле `technique`. Негативные кейсы получаются из техник, а не придумываются.

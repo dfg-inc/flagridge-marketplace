@@ -1,5 +1,5 @@
 ---
-id: praxis.qa.precedent.smoke-by-impact
+id: flagridge.qa.precedent.smoke-by-impact
 title: "Smoke набирается по влиянию, а не по риску"
 roles: [qa]
 stages: [quality]

@@ -1,4 +1,4 @@
-# .praxis/qa.yml: всё, что пакет praxis-qa знает о проекте.
+# .flagridge/qa.yml: всё, что пакет flagridge-qa знает о проекте.
 # Скиллы и tc.rb читают только этот файл; путей, команд и имён проекта в пакете нет.
 # Пустое значение (~) значит «в проекте этого нет»: скилл скажет об этом и не будет угадывать.
 
@@ -9,7 +9,7 @@ project:
   main_branch: main                # от неё считается дифф ветки
   ticket_pattern: "[A-Z]+-\\d+"    # номер задачи в коммитах и заголовках тестов
 
-# Репозиторий тест-кейсов: единственный источник истины (правило praxis.qa.test-case-repository)
+# Репозиторий тест-кейсов: единственный источник истины (правило flagridge.qa.test-case-repository)
 test_cases:
   root: docs/test-cases
   feature_catalog: ~               # каталог функций с кодами (например docs/features); ~ = код узла и есть код функции
@@ -19,7 +19,7 @@ test_cases:
 # Откуда берутся требования, в порядке убывания силы оракула
 requirements:
   sources:                         # spec: утверждённые источники (оракул spec)
-    - .ba/                         # канон Praxis BA, критерии приёмки рабочих пакетов
+    - .ba/                         # канон Flagridge BA, критерии приёмки рабочих пакетов
   observed: []                     # описания поведения стенда людьми (оракул observed)
 
 # Слои тестов. path: где лежат; run: команда прогона одного файла ({file}); all: всего набора
@@ -60,7 +60,7 @@ risk:
   fix_pattern: "(^|[^a-z])(fix|bug|hotfix)|исправ|почин"
   window_months: 12
 
-# Smoke: ворота сборки (правило praxis.qa.smoke-and-regression)
+# Smoke: ворота сборки (правило flagridge.qa.smoke-and-regression)
 smoke:
   budget_minutes: 10
   e2e_case_seconds: 30

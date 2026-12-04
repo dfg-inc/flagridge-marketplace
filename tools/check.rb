@@ -1,12 +1,12 @@
 #!/usr/bin/env ruby
 # frozen_string_literal: true
 
-# Проверка пакета praxis-qa перед коммитом и в CI:
+# Проверка пакета flagridge-qa перед коммитом и в CI:
 #   ruby tools/check.rb
-# 1. Правила и прецеденты: фронтматтер Praxis, уникальные id, ссылки praxis.qa.* ведут на существующие id.
+# 1. Правила и прецеденты: фронтматтер Flagridge, уникальные id, ссылки flagridge.qa.* ведут на существующие id.
 # 2. Скиллы: SKILL.md с name и description, name совпадает с каталогом.
 # 3. Независимость: ни одного слова из tools/banned-words.txt (имена проектов, их стенды, номера задач).
-# 4. Вес правил, которые Praxis грузит в каждую сессию: предупреждение сверх бюджета.
+# 4. Вес правил, которые Flagridge грузит в каждую сессию: предупреждение сверх бюджета.
 # 5. Ruby-скрипты синтаксически корректны, шаблон конфига — валидный YAML.
 
 require "yaml"
@@ -36,7 +36,7 @@ ids = {}
   required += %w[severity overridable] if rule_files.include?(path)
   (required - meta.keys).each { |key| errors << "#{rel}: нет поля #{key}" }
   errors << "#{rel}: severity «#{meta['severity']}»" if meta["severity"] && !%w[mandatory advisory].include?(meta["severity"])
-  errors << "#{rel}: id не начинается с praxis.qa." unless meta["id"].to_s.start_with?("praxis.qa.")
+  errors << "#{rel}: id не начинается с flagridge.qa." unless meta["id"].to_s.start_with?("flagridge.qa.")
   errors << "#{rel}: id #{meta['id']} уже в #{ids[meta['id']]}" if ids.key?(meta["id"])
   ids[meta["id"]] = rel
 end
@@ -44,7 +44,7 @@ end
 text_files = Dir[File.join(ROOT, "**", "*.{md,yml,json,rb}")].reject { |path| path.include?("/.git/") }
 text_files.reject { |path| path == __FILE__ }.each do |path|
   rel = path.sub("#{ROOT}/", "")
-  File.read(path).scan(/praxis\.qa\.[a-z0-9.-]+[a-z0-9]/).uniq.each do |ref|
+  File.read(path).scan(/flagridge\.qa\.[a-z0-9.-]+[a-z0-9]/).uniq.each do |ref|
     errors << "#{rel}: ссылка на несуществующее правило #{ref}" unless ids.key?(ref)
   end
 end
@@ -72,7 +72,7 @@ end
 
 rules_bytes = rule_files.sum { |path| File.size(path) }
 if rules_bytes > RULES_BUDGET_BYTES
-  warnings << "правила весят #{rules_bytes} байт, бюджет #{RULES_BUDGET_BYTES}: Praxis грузит их в каждую сессию, подробности — в справку скиллов"
+  warnings << "правила весят #{rules_bytes} байт, бюджет #{RULES_BUDGET_BYTES}: Flagridge грузит их в каждую сессию, подробности — в справку скиллов"
 end
 
 Dir[File.join(ROOT, "**", "*.rb")].each do |path|

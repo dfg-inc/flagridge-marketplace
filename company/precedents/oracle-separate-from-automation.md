@@ -1,5 +1,5 @@
 ---
-id: praxis.qa.precedent.oracle-separate-from-automation
+id: flagridge.qa.precedent.oracle-separate-from-automation
 title: "Оракул кейса не выводится из наличия автотеста"
 roles: [qa]
 stages: [quality]

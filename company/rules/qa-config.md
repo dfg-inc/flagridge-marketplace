@@ -1,14 +1,14 @@
 ---
-id: praxis.qa.qa-config
-title: "Конфиг проекта .praxis/qa.yml: единственный источник проектных фактов для QA"
+id: flagridge.qa.qa-config
+title: "Конфиг проекта .flagridge/qa.yml: единственный источник проектных фактов для QA"
 roles: [qa, developer]
 stages: [quality, implement]
 severity: mandatory
 overridable: false
-sourceDoc: praxis-qa/company/rules/qa-config.md
+sourceDoc: flagridge-qa/company/rules/qa-config.md
 ---
 
-Правила и скиллы пакета praxis-qa не знают ни одного пути, команды, роли или стенда конкретного проекта. Всё это проект объявляет в `.praxis/qa.yml` (шаблон: `templates/qa.yml` плагина praxis-qa).
+Правила и скиллы пакета flagridge-qa не знают ни одного пути, команды, роли или стенда конкретного проекта. Всё это проект объявляет в `.flagridge/qa.yml` (шаблон: `templates/qa.yml` плагина flagridge-qa).
 
 1. **Прочитай конфиг до любой QA-работы.** Пути к кейсам, слоям тестов, командам прогона, стенду, CI и TMS берутся только оттуда.
 2. **Нет конфига — не угадывай.** Предложи пользователю создать его из шаблона и заполни то, что видно в репозитории (манифесты, каталоги тестов, CI-файл), каждое значение покажи на подтверждение. До подтверждения ничего не пиши в репозиторий проекта.

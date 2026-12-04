@@ -1,5 +1,5 @@
 ---
-id: praxis.qa.precedent.fixtures-own-the-data
+id: flagridge.qa.precedent.fixtures-own-the-data
 title: "Данные теста строит и убирает фикстура, общие данные — проект подготовки"
 roles: [qa]
 stages: [quality]

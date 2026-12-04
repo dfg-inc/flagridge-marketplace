@@ -1,11 +1,11 @@
 {
-  "name": "praxis-qa-local",
-  "owner": { "name": "Praxis QA" },
+  "name": "flagridge-qa-local",
+  "owner": { "name": "Flagridge QA" },
   "plugins": [
     {
-      "name": "praxis-qa",
+      "name": "flagridge-qa",
       "source": "./plugin",
-      "description": "QA-фаза Praxis: кейсы, E2E, ворота CI"
+      "description": "QA-фаза Flagridge: кейсы, E2E, ворота CI"
     }
   ]
 }
