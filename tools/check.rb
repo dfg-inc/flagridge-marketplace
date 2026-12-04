@@ -13,7 +13,7 @@ require "yaml"
 
 Encoding.default_external = Encoding::UTF_8
 ROOT = File.expand_path("..", __dir__)
-RULES_BUDGET_BYTES = 40_000
+RULES_BUDGET_BYTES = 60_000
 errors = []
 warnings = []
 

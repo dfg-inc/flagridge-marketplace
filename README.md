@@ -8,7 +8,10 @@
 |---|---|
 | Требования и оракул: из критериев приёмки рабочего пакета Praxis, спецификаций или по коду | скилл `qa-coverage` |
 | Тестовая документация: кейсы по техникам тест-дизайна, Smoke и Regression, матрица трассировки, отчёт о покрытии | `qa-coverage`, `qa-cases`, `tc.rb` |
+| План автоматизации пачки кейсов: вердикты, ограничения среды, решения владельца, проекты запуска, фазы | `e2e-plan` |
+| Чтение экрана и данных на стенде до теста, только чтение | `e2e-discovery` |
 | E2E-сценарии: с нуля по кейсам и под изменения ветки | `e2e-author`, `e2e-updater` |
+| Организация набора, данные, стенд, машинные проверки | правила `e2e-suite-structure`, `e2e-test-data`, `e2e-environment-and-access`, `e2e-enforcement` |
 | Пайплайны автозапуска: ворота на MR, Smoke после деплоя, ночная регрессия, уведомления | `ci-wiring` |
 | Качество проверок | команда `/mutate` |
 | Приёмка рабочего пакета | правило `praxis.qa.wp-acceptance` |
@@ -19,11 +22,13 @@
 
 ```
 company/
-  rules/          12 правил Praxis (id praxis.qa.*): короткие инварианты, ~34 КБ на сессию
-  precedents/     3 прецедента: решения по методике с отвергнутыми вариантами
+  rules/          16 правил Praxis (id praxis.qa.*): короткие инварианты, ~58 КБ на сессию
+  precedents/     6 прецедентов: решения по методике и организации автоматизации с отвергнутыми вариантами
 plugin/           плагин Claude Code praxis-qa
   skills/         qa-coverage (+ scripts/tc.rb, references/templates.md), qa-cases,
-                  e2e-author, e2e-updater, ci-wiring (+ образцы GitLab и GitHub)
+                  e2e-plan (+ шаблон плана), e2e-discovery,
+                  e2e-author (+ references: порядок работы, шаблоны, приёмы), e2e-updater,
+                  ci-wiring (+ образцы GitLab и GitHub)
   commands/       mutate
   templates/      qa.yml: шаблон конфига проекта
 .claude-plugin/   локальный marketplace для установки плагина
@@ -33,7 +38,7 @@ tools/check.rb    проверка пакета: формат правил, сс
 
 | Правило | qa | developer |
 |---|---|---|
-| `qa-config`, `test-strategy`, `test-case-repository`, `test-oracle`, `test-design-techniques`, `smoke-and-regression`, `automation-verification`, `e2e-principles`, `ci-gates`, `qa-pipeline` | да | да |
+| `qa-config`, `test-strategy`, `test-case-repository`, `test-oracle`, `test-design-techniques`, `smoke-and-regression`, `automation-verification`, `e2e-principles`, `e2e-suite-structure`, `e2e-test-data`, `e2e-environment-and-access`, `e2e-enforcement`, `ci-gates`, `qa-pipeline` | да | да |
 | `risk-and-priority`, `wp-acceptance` | да | нет |
 
 Все правила, кроме `qa-config`, `overridable: true`: проект переопределяет их своим датасетом уровня `product/` или `service/` с тем же `id`.
@@ -52,7 +57,7 @@ tools/check.rb    проверка пакета: формат правил, сс
 
    ```bash
    node ~/.claude/plugins/cache/praxis/praxis-quality/<версия>/tools/session-bootstrap.cjs /path/to/project
-   # ожидается: knowledge rules loaded: 12 (developer: 10)
+   # ожидается: knowledge rules loaded: 16 (developer: 14)
    ```
 
 2. **Скиллы.**

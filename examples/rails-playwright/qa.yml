@@ -34,11 +34,15 @@ layers:
     all: "yarn e2e"
     lint: "yarn tsc-e2e && yarn eslint-e2e"
     guide: e2e/AGENTS.md
+    docs: e2e/docs
+    discovery: "yarn e2e:discover"
 
 environment:
   target: staging
   base_url_env: E2E_STAGING_URL
   data_prefix: "E2E-"
+  stale_after_hours: 3
+  credentials: e2e/.env.staging
   shared: true
   roles_source: spec/support/shared_examples/authorization_examples.rb
   access_denied:
