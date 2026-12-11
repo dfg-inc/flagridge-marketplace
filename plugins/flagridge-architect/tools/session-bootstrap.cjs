@@ -16607,6 +16607,10 @@ var QualityWpReportSchema = ContractMeta.extend({
   }).optional()
 });
 
+// ../flagridge-architect/node_modules/@flagridge/contracts/dist/workflow-events.js
+var ZERO = "0".repeat(64);
+var MAX_EVENT_FILE_BYTES = 8 * 1024 * 1024;
+
 // ../flagridge-architect/node_modules/@flagridge/contracts/dist/review-submission.js
 var REVIEW_VIEWS = ["requirements", "prototype", "story-plan", "stories", "contracts"];
 var ReviewViewSchema = external_exports.enum(REVIEW_VIEWS);

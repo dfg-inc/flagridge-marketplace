@@ -1036,3 +1036,32 @@ describe('reconcile v3 — provenance-gated backfill relaxation (Task 9b)', () =
     expect(readFm(repo, 'cr/CR-013.md', 'cr')).toMatchObject({ status: 'confirmed' })
   })
 })
+
+describe('accept — who accepted', () => {
+  function seedMinimal(repo: string): void {
+    seedVision(repo)
+    seedCr(repo, 'CR-001', 'confirmed', { impacts: [{ spawns: 'fr', epic: 'E1', realized: 'E1-FR1' }] })
+    seedFr(repo, 'E1-FR1', 'E1', { status: 'batched', tracesTo: ['CR-001'] })
+    seedWp(repo, 'WP-20260101-001', { status: 'plan-approved', frIds: ['E1-FR1'] })
+  }
+  function manifestText(repo: string): string {
+    const dir = join(repo, 'baselines')
+    const bl = readdirSync(dir).find((n) => n.startsWith('BL-'))!
+    return readFileSync(join(dir, bl, 'manifest.yaml'), 'utf8')
+  }
+
+  it('records the human given as acceptedBy, not the evidence producer', async () => {
+    const repo = makeRepo()
+    seedMinimal(repo)
+    const v = await accept(repo, 'WP-20260101-001', evidenceFor('WP-20260101-001'), '20260101', 'abc123def', { acceptedBy: 'Dana Reviewer' })
+    expect(v.verdict).toBe('VERIFY-OK')
+    expect(manifestText(repo)).toContain('accepted_by: Dana Reviewer')
+  })
+
+  it('without acceptedBy keeps the previous behaviour (the evidence producedBy)', async () => {
+    const repo = makeRepo()
+    seedMinimal(repo)
+    await accept(repo, 'WP-20260101-001', evidenceFor('WP-20260101-001'), '20260101', 'abc123def')
+    expect(manifestText(repo)).toContain('accepted_by: alex')
+  })
+})

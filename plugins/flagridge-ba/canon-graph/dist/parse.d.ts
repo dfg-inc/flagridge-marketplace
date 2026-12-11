@@ -9,7 +9,7 @@ export type ParseFailure = {
     error: string;
 };
 export type ParseResult = ParsedPage | ParseFailure;
-export declare function parsePage(raw: string, type: NodeType): ParseResult;
+export declare function parsePage(rawInput: string, type: NodeType): ParseResult;
 export declare function parseFile(path: string, type: NodeType): ParseResult;
 /** Peeks a page's `type` discriminant via gray-matter's DEFAULT engine (NOT
  * this module's own eemeli-`yaml`-wrapped one, see the file header) — safe
@@ -22,4 +22,4 @@ export declare function parseFile(path: string, type: NodeType): ParseResult;
  * `walkCorpus`, `loadGraph`, `fmt`'s type inference) shares this single
  * definition — it was triplicated across cli.ts/writer.ts/fmt.ts before the
  * canon-path-scoping consolidation. */
-export declare function peekType(raw: string): string | undefined;
+export declare function peekType(rawInput: string): string | undefined;

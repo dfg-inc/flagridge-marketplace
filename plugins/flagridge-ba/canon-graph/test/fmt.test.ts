@@ -253,3 +253,27 @@ describe('CLI `flagridge-ba fmt`', () => {
     expect(recheck.code).toBe(0) // everything canonical now
   })
 })
+
+describe('fmt keeps the CR fields the capture-cr skill asks for', () => {
+  it('does not drop source and captured_at from a change request', () => {
+    const cr = [
+      '---',
+      'id: CR-001',
+      'type: cr',
+      'status: captured',
+      'source: email from the client',
+      'captured_at: 2026-12-01',
+      '---',
+      '',
+      '## Verbatim',
+      '',
+      'Please add export.',
+      '',
+      '## Interpretation',
+      '',
+    ].join('\n')
+    const out = formatText(cr, 'cr')
+    expect(out).toContain('source: email from the client')
+    expect(out).toContain('captured_at: 2026-12-01')
+  })
+})

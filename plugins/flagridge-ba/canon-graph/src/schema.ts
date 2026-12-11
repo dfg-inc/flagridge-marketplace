@@ -115,6 +115,9 @@ export const crSchema = z.object({
   id: z.string().regex(CR_ID),
   type: z.literal('cr'),
   status: z.enum(['captured', 'confirmed', 'resolved']),
+  // Where the client's text came from, and when it was captured (capture-cr skill, templates/cr.md). Optional.
+  source: z.string().optional(),
+  captured_at: z.string().optional(),
   // v3: the old free-text entry_point is now a closed enum — 'vision' (new
   // product surface) or 'requirement' (amends/spawns off the existing
   // canon). The retired third level ('solution'/'epic'/'feature', v1-v2 CLI

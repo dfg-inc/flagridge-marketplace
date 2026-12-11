@@ -197,6 +197,8 @@ export declare const crSchema: z.ZodObject<{
     id: z.ZodString;
     type: z.ZodLiteral<"cr">;
     status: z.ZodEnum<["captured", "confirmed", "resolved"]>;
+    source: z.ZodOptional<z.ZodString>;
+    captured_at: z.ZodOptional<z.ZodString>;
     entry_point: z.ZodOptional<z.ZodEnum<["vision", "requirement"]>>;
     entry_point_confirmed: z.ZodOptional<z.ZodBoolean>;
     impacts: z.ZodOptional<z.ZodArray<z.ZodUnion<[z.ZodObject<{
@@ -225,6 +227,8 @@ export declare const crSchema: z.ZodObject<{
     type: "cr";
     id: string;
     provenance?: "backfilled" | undefined;
+    source?: string | undefined;
+    captured_at?: string | undefined;
     entry_point?: "vision" | "requirement" | undefined;
     entry_point_confirmed?: boolean | undefined;
     impacts?: ({
@@ -240,6 +244,8 @@ export declare const crSchema: z.ZodObject<{
     type: "cr";
     id: string;
     provenance?: "backfilled" | undefined;
+    source?: string | undefined;
+    captured_at?: string | undefined;
     entry_point?: "vision" | "requirement" | undefined;
     entry_point_confirmed?: boolean | undefined;
     impacts?: ({

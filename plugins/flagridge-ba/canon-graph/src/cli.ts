@@ -204,6 +204,7 @@ const OPTIONS: Record<string, OptionSpec> = {
   id: { type: 'string' },
   by: { type: 'string' },
   'head-commit': { type: 'string' },
+  'accepted-by': { type: 'string' },
   reporter: { type: 'string' },
   bug: { type: 'string' },
   out: { type: 'string' },
@@ -586,7 +587,7 @@ async function dispatch(verb: string, repo: string, values: FlagValues, position
       const date = asString(values.date) ?? todayDate()
       const evidence: VerifyEvidence = verifyEvidenceSchema.parse(JSON.parse(readFileSync(evidencePath, 'utf8')))
       const headCommit = asString(values['head-commit']) ?? gitHeadCommit(repo)
-      const verdict = await accept(repo, wpId, evidence, date, headCommit)
+      const verdict = await accept(repo, wpId, evidence, date, headCommit, { acceptedBy: asString(values['accepted-by']) })
       const code = verdict.verdict === 'VERIFY-OK' ? 0 : 1
       return { code, json: { id: wpId, verdict: verdict.verdict, checks: verdict.checks } }
     }
@@ -954,15 +955,18 @@ function rulesLint(repo: string, rulesDirFlag?: string): CliResult {
   const loadErrors: string[] = []
   const rules = loadBaRules(rulesDir, loadErrors)
   const violations = evaluateBaRules(rules, graph)
+  // Zero rules is a failure, not a pass: a wrong or empty rules directory must not look like "all rules satisfied".
+  const noRules = rules.length === 0
   const checks: SeverityCheck[] = [
     {
       name: 'rules-loaded',
-      ok: loadErrors.length === 0,
-      reason:
-        loadErrors.length === 0
+      ok: loadErrors.length === 0 && !noRules,
+      reason: noRules
+        ? `no rule files found in ${rulesDir} (missing or empty rules directory); nothing was checked`
+        : loadErrors.length === 0
           ? `${rules.length} rule file(s) from ${rulesDir}`
           : loadErrors.join('; '),
-      severity: 'advisory',
+      severity: noRules ? undefined : 'advisory',
     },
   ]
   if (violations.length === 0) {

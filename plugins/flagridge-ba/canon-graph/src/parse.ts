@@ -31,7 +31,10 @@ export type ParseFailure = { error: string }
 
 export type ParseResult = ParsedPage | ParseFailure
 
-export function parsePage(raw: string, type: NodeType): ParseResult {
+export function parsePage(rawInput: string, type: NodeType): ParseResult {
+  // A canon file checked out with CRLF line endings (Windows, git autocrlf) must read the same as one with LF:
+  // the YAML parser rejects `key: []\r`.
+  const raw = rawInput.replace(/\r\n/g, '\n')
   const { data, content } = matter(raw, { engines: { yaml: yamlEngine } })
   // Widen gray-matter's `any`-typed `data` to `unknown` before it touches any
   // of our own logic — schema.ts's `validateFrontmatter` is the only place
@@ -66,8 +69,8 @@ export function parseFile(path: string, type: NodeType): ParseResult {
  * `walkCorpus`, `loadGraph`, `fmt`'s type inference) shares this single
  * definition — it was triplicated across cli.ts/writer.ts/fmt.ts before the
  * canon-path-scoping consolidation. */
-export function peekType(raw: string): string | undefined {
-  const { data } = matter(raw)
+export function peekType(rawInput: string): string | undefined {
+  const { data } = matter(rawInput.replace(/\r\n/g, '\n'))
   if (typeof data !== 'object' || data === null) return undefined
   const type = (data as { type?: unknown }).type
   return typeof type === 'string' ? type : undefined

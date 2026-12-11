@@ -125,7 +125,7 @@ export const KEY_ORDER: Record<NodeType, readonly string[]> = {
     'superseded_by',
     'provenance',
   ],
-  cr: ['id', 'type', 'status', 'entry_point', 'entry_point_confirmed', 'impacts', 'provenance', 'spawned_from_bug'],
+  cr: ['id', 'type', 'status', 'source', 'captured_at', 'entry_point', 'entry_point_confirmed', 'impacts', 'provenance', 'spawned_from_bug'],
   wp: ['id', 'type', 'role', 'status', 'plan'],
   bug: ['id', 'type', 'status', 'severity', 'affects', 'reported', 'reporter', 'spawned_cr'],
   epic: ['id', 'type', 'title', 'status'],
