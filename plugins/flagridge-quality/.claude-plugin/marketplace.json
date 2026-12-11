@@ -9,7 +9,7 @@
       "name": "flagridge-quality",
       "source": "./",
       "description": "Quality/QA role plugin over quality-service + Jira work packages.",
-      "version": "0.1.0-alpha.50"
+      "version": "0.1.0-alpha.51"
     }
   ]
 }
