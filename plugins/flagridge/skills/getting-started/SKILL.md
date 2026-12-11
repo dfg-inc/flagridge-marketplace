@@ -1,6 +1,6 @@
 ---
 name: getting-started
-description: First steps with Flagridge: check the install, create a project, and start with the right role. Use when the user asks how to start with Flagridge or whether Flagridge is working.
+description: "First steps with Flagridge: check the install, create a project, and start with the right role. Use when the user asks how to start with Flagridge or whether Flagridge is working."
 ---
 
 # Getting started with Flagridge
