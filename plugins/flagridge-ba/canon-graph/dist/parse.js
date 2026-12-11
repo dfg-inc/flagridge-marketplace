@@ -17,7 +17,10 @@ import { validateFrontmatter } from './schema.js';
 const yamlEngine = {
     parse: (input) => yamlParse(input),
 };
-export function parsePage(raw, type) {
+export function parsePage(rawInput, type) {
+    // A canon file checked out with CRLF line endings (Windows, git autocrlf) must read the same as one with LF:
+    // the YAML parser rejects `key: []\r`.
+    const raw = rawInput.replace(/\r\n/g, '\n');
     const { data, content } = matter(raw, { engines: { yaml: yamlEngine } });
     // Widen gray-matter's `any`-typed `data` to `unknown` before it touches any
     // of our own logic — schema.ts's `validateFrontmatter` is the only place
@@ -51,8 +54,8 @@ export function parseFile(path, type) {
  * `walkCorpus`, `loadGraph`, `fmt`'s type inference) shares this single
  * definition — it was triplicated across cli.ts/writer.ts/fmt.ts before the
  * canon-path-scoping consolidation. */
-export function peekType(raw) {
-    const { data } = matter(raw);
+export function peekType(rawInput) {
+    const { data } = matter(rawInput.replace(/\r\n/g, '\n'));
     if (typeof data !== 'object' || data === null)
         return undefined;
     const type = data.type;

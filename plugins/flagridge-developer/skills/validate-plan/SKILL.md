@@ -5,7 +5,7 @@ description: Validate plan completeness, context-slice compliance, and testabili
 
 # Validate Plan
 
-Machine + human gate over `create-plan` output. Implementation must not start until this skill records **approved** (WBS `5.8.2`).
+Machine + human gate over `create-plan` output. This is where the Developer plan is approved; `wp approve-plan` (BA) approves a different plan, `wp/<id>/plan.md`, and does not apply here. Implementation must not start until this skill records **approved** (WBS `5.8.2`).
 
 ## When to use
 

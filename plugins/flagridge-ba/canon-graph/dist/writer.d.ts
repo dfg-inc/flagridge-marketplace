@@ -247,6 +247,9 @@ export declare function pendingMarkerPath(repo: string, wpId: string): string;
  * documented interface is the 5-argument form. */
 export type AcceptOptions = {
     crashAfter?: 'marker' | 'firstItemLive' | 'items' | 'manifest';
+    /** Who accepted the work: the human who made the decision. When omitted, `accepted_by` falls back to
+     * `evidence.producedBy` (the previous behaviour), which names whoever produced the evidence, not the person who accepted. */
+    acceptedBy?: string;
 };
 /**
  * The sole baseline writer, made crash-safe by a durable **write-ahead

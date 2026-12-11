@@ -866,7 +866,12 @@ function deletePendingMarker(repo: string, wpId: string): void {
  * partial on-disk state a crash at that point would — so a *subsequent* real
  * `accept` can be asserted to resume correctly. Never set in production; the
  * documented interface is the 5-argument form. */
-export type AcceptOptions = { crashAfter?: 'marker' | 'firstItemLive' | 'items' | 'manifest' }
+export type AcceptOptions = {
+  crashAfter?: 'marker' | 'firstItemLive' | 'items' | 'manifest'
+  /** Who accepted the work: the human who made the decision. When omitted, `accepted_by` falls back to
+   * `evidence.producedBy` (the previous behaviour), which names whoever produced the evidence, not the person who accepted. */
+  acceptedBy?: string
+}
 
 /**
  * The sole baseline writer, made crash-safe by a durable **write-ahead
@@ -1095,7 +1100,7 @@ export async function accept(
     wp_ids: [wpId],
     triggered_by: wpId,
     items,
-    accepted_by: evidence.producedBy,
+    accepted_by: options.acceptedBy?.trim() || evidence.producedBy,
     verify_evidence_ref: `.ba/cache/verify-${wpId}.json`,
   })
   atomicWrite(join(baselineDir, 'manifest.yaml'), yamlStringify(manifest, { lineWidth: 0 }))

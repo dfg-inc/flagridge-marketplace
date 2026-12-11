@@ -82,8 +82,14 @@ export function applyOneChange(productRoot, raw) {
     }
     throw new Error(`match not found in ${c.file}: ${c.match}`);
   }
-  text = text.replace(c.match, c.replace);
-  writeFileSync(fp, text);
+  // A string replacement would interpret `$$`, `$&`, `$1`... in c.replace; the replacement must be taken literally.
+  const at = text.indexOf(c.match);
+  const next = text.slice(0, at) + c.replace + text.slice(at + c.match.length);
+  writeFileSync(fp, next);
+  // Read back: what is on disk must be exactly the intended text.
+  if (readFileSync(fp, "utf8") !== next) {
+    throw new Error(`edit verification failed for ${c.file}: file content differs from the intended result`);
+  }
   return { file: c.file, op: "edit", status: "applied" };
 }
 

@@ -30,7 +30,7 @@ design/<workPackageId>/dev/plan.md
 design/<workPackageId>/dev/plan-status.md   # stub for journal (plan-status skill owns updates)
 ```
 
-If the project already uses `wp/<id>/plan.md`, write there **and** keep a pointer from `design/<id>/dev/plan.md`.
+The Developer plan always lives at `design/<workPackageId>/dev/plan.md`; the other Developer skills read it there. `wp/<id>/plan.md` is a different document: the BA's plan for the Work Package, approved by the BA skill `approve-plan` (`wp approve-plan`, which accepts only that path). Never write the Developer plan to `wp/<id>/plan.md` and never overwrite the BA's plan there. The Developer plan is approved in `validate-plan`, not with `wp approve-plan`. If a project keeps the Developer plan somewhere else, leave a pointer at `design/<id>/dev/plan.md` that names the real path.
 
 ## Plan shape (required)
 

@@ -21,9 +21,9 @@ Accepting = baselining = the point of no easy return (a baselined item's content
 2. **AskUserQuestion**: "Accept and baseline `<wp-id>` now?" — never infer a yes from a green evidence file alone; the human decision is the gate, the evidence file is only input to it.
 3. On yes:
    ```
-   flagridge-ba accept --repo <canon-dir> --wp <id> --evidence <path-to-verify-evidence.json> --date <YYYYMMDD> --head-commit <sha>
+   flagridge-ba accept --repo <canon-dir> --wp <id> --evidence <path-to-verify-evidence.json> --accepted-by "<name of the human who said yes>" --date <YYYYMMDD> --head-commit <sha>
    ```
-   (`--date`/`--head-commit` are optional — omit to let the CLI default to today / `git rev-parse HEAD` under `--repo`.) Writes VERIFY-OK/VERIFY-FAIL, never a bare `PASS` — a FAIL here means the gate rejected the accept, not that anything was partially baselined (the transaction is crash-safe and idempotent via a write-ahead marker; a legitimate crash mid-transaction self-resumes on the next `accept` call for the same WP).
+   (`--accepted-by` records who accepted: pass the name of the human who answered the question above. Without it the baseline records the evidence's `producedBy`, which is whoever produced the evidence, not the person who accepted. `--date`/`--head-commit` are optional — omit to let the CLI default to today / `git rev-parse HEAD` under `--repo`.) Writes VERIFY-OK/VERIFY-FAIL, never a bare `PASS` — a FAIL here means the gate rejected the accept, not that anything was partially baselined (the transaction is crash-safe and idempotent via a write-ahead marker; a legitimate crash mid-transaction self-resumes on the next `accept` call for the same WP).
 
 ## Done when
 

@@ -11625,6 +11625,9 @@ var init_schema = __esm({
       id: external_exports.string().regex(CR_ID),
       type: external_exports.literal("cr"),
       status: external_exports.enum(["captured", "confirmed", "resolved"]),
+      // Where the client's text came from, and when it was captured (capture-cr skill, templates/cr.md). Optional.
+      source: external_exports.string().optional(),
+      captured_at: external_exports.string().optional(),
       // v3: the old free-text entry_point is now a closed enum — 'vision' (new
       // product surface) or 'requirement' (amends/spawns off the existing
       // canon). The retired third level ('solution'/'epic'/'feature', v1-v2 CLI
@@ -15278,7 +15281,8 @@ var require_gray_matter = __commonJS({
 
 // ../flagridge-ba/plugins/ba/canon-graph/dist/parse.js
 import { readFileSync } from "node:fs";
-function parsePage(raw, type) {
+function parsePage(rawInput, type) {
+  const raw = rawInput.replace(/\r\n/g, "\n");
   const { data, content } = (0, import_gray_matter.default)(raw, { engines: { yaml: yamlEngine } });
   const frontmatterInput = data;
   const validation = validateFrontmatter(type, frontmatterInput);
@@ -15297,8 +15301,8 @@ function parseFile(path, type) {
   }
   return parsePage(raw, type);
 }
-function peekType(raw) {
-  const { data } = (0, import_gray_matter.default)(raw);
+function peekType(rawInput) {
+  const { data } = (0, import_gray_matter.default)(rawInput.replace(/\r\n/g, "\n"));
   if (typeof data !== "object" || data === null)
     return void 0;
   const type = data.type;
@@ -15475,7 +15479,7 @@ var init_serialize = __esm({
         "superseded_by",
         "provenance"
       ],
-      cr: ["id", "type", "status", "entry_point", "entry_point_confirmed", "impacts", "provenance", "spawned_from_bug"],
+      cr: ["id", "type", "status", "source", "captured_at", "entry_point", "entry_point_confirmed", "impacts", "provenance", "spawned_from_bug"],
       wp: ["id", "type", "role", "status", "plan"],
       bug: ["id", "type", "status", "severity", "affects", "reported", "reporter", "spawned_cr"],
       epic: ["id", "type", "title", "status"],
@@ -17161,7 +17165,7 @@ async function accept(repo, wpId, evidence, date, headCommit, options2 = {}) {
     wp_ids: [wpId],
     triggered_by: wpId,
     items,
-    accepted_by: evidence.producedBy,
+    accepted_by: options2.acceptedBy?.trim() || evidence.producedBy,
     verify_evidence_ref: `.ba/cache/verify-${wpId}.json`
   });
   atomicWrite(join3(baselineDir, "manifest.yaml"), (0, import_yaml5.stringify)(manifest, { lineWidth: 0 }));
@@ -19559,6 +19563,7 @@ var OPTIONS = {
   id: { type: "string" },
   by: { type: "string" },
   "head-commit": { type: "string" },
+  "accepted-by": { type: "string" },
   reporter: { type: "string" },
   bug: { type: "string" },
   out: { type: "string" },
@@ -19841,7 +19846,7 @@ async function dispatch(verb, repo, values, positionals) {
       const date = asString(values.date) ?? todayDate();
       const evidence = verifyEvidenceSchema.parse(JSON.parse(readFileSync13(evidencePath, "utf8")));
       const headCommit = asString(values["head-commit"]) ?? gitHeadCommit(repo);
-      const verdict = await accept(repo, wpId, evidence, date, headCommit);
+      const verdict = await accept(repo, wpId, evidence, date, headCommit, { acceptedBy: asString(values["accepted-by"]) });
       const code2 = verdict.verdict === "VERIFY-OK" ? 0 : 1;
       return { code: code2, json: { id: wpId, verdict: verdict.verdict, checks: verdict.checks } };
     }
@@ -20122,12 +20127,13 @@ function rulesLint(repo, rulesDirFlag) {
   const loadErrors = [];
   const rules = loadBaRules(rulesDir, loadErrors);
   const violations = evaluateBaRules(rules, graph);
+  const noRules = rules.length === 0;
   const checks = [
     {
       name: "rules-loaded",
-      ok: loadErrors.length === 0,
-      reason: loadErrors.length === 0 ? `${rules.length} rule file(s) from ${rulesDir}` : loadErrors.join("; "),
-      severity: "advisory"
+      ok: loadErrors.length === 0 && !noRules,
+      reason: noRules ? `no rule files found in ${rulesDir} (missing or empty rules directory); nothing was checked` : loadErrors.length === 0 ? `${rules.length} rule file(s) from ${rulesDir}` : loadErrors.join("; "),
+      severity: noRules ? void 0 : "advisory"
     }
   ];
   if (violations.length === 0) {

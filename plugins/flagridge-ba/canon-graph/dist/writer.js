@@ -943,7 +943,7 @@ export async function accept(repo, wpId, evidence, date, headCommit, options = {
         wp_ids: [wpId],
         triggered_by: wpId,
         items,
-        accepted_by: evidence.producedBy,
+        accepted_by: options.acceptedBy?.trim() || evidence.producedBy,
         verify_evidence_ref: `.ba/cache/verify-${wpId}.json`,
     });
     atomicWrite(join(baselineDir, 'manifest.yaml'), yamlStringify(manifest, { lineWidth: 0 }));
