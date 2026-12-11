@@ -1,7 +1,7 @@
 {
   "name": "flagridge-marketplace",
   "private": true,
-  "version": "0.1.0-alpha.50",
+  "version": "0.1.0-alpha.51",
   "description": "Flagridge Claude plugin marketplace: .claude-plugin/marketplace.json and the installable plugins/",
   "scripts": {
     "check:marketplace": "node tools/scripts/check-marketplace.mjs",
